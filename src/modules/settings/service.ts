@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 
 export const SETTING_KEYS = [
-  "contactEmail", "whatsapp", "instagram", "lowStockThreshold", "aboutText", "salesTargetMonthly",
+  "contactEmail", "whatsapp", "instagram", "legalName", "legalDocument", "legalAddress", "lowStockThreshold", "aboutText", "salesTargetMonthly",
   "policy_privacidade", "policy_trocas", "policy_termos", "policy_entrega", "policy_pagamentos",
 ] as const;
 export type SettingKey = (typeof SETTING_KEYS)[number];

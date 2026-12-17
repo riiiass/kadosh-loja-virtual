@@ -12,14 +12,14 @@ Ao terminar cada item: `npm run typecheck`, `npm test`, `npm run build` passando
 - [x] Conferir o botão de tema claro/escuro do painel (ela relatou que não trocava). Pronto quando: alterna na hora, sobrevive a navegação e a F5.
 
 ## Fase 1 — Lançar (vender de verdade)
-- [ ] **Deploy no Netlify** a partir deste repositório (Node 22). Variáveis no painel do Netlify conforme `docs/DEPLOYMENT.md`; `NEXT_PUBLIC_SITE_URL` com https. **[Bre]** criar conta/conectar repo e colar as variáveis.
-- [ ] Rodar `prisma migrate deploy` + seed no banco de produção (branch de produção do Neon) — sem reset.
-- [ ] **Compra de teste ponta a ponta** no sandbox (PagBank + SuperFrete): carrinho → checkout → pagar → webhook → pedido "Pago" no painel → estoque baixado → e-mail. Documentar o resultado.
-- [ ] **E-mail transacional (Resend):** domínio verificado, templates bonitos (marca) para: pedido recebido, pagamento confirmado, pedido enviado (com rastreio), mensagem de contato para a admin. **[Bre]** conta Resend + DNS do domínio.
+- [ ] **Deploy no Netlify** a partir deste repositório (Node 22). Variáveis no painel do Netlify conforme `docs/DEPLOYMENT.md`; `NEXT_PUBLIC_SITE_URL` com https. **[Bre]** criar conta/conectar repo e colar as variáveis. _Código pronto (0.15.0: motor do Prisma para o Netlify); falta a Bre seguir `docs/LANCAMENTO.md` §2._
+- [x] Rodar `prisma migrate deploy` + seed no banco de produção (branch de produção do Neon) — sem reset. _Conferido em 17/12/2026: as 5 migrations aplicadas, 2 categorias e 1 admin; nada a rodar._
+- [ ] **Compra de teste ponta a ponta** no sandbox (PagBank + SuperFrete): carrinho → checkout → pagar → webhook → pedido "Pago" no painel → estoque baixado → e-mail. Documentar o resultado. _Fluxo coberto por `tests/integration/order-flow.test.ts` (PagBank/SuperFrete simulados, roda no CI). Falta o sandbox real, que precisa dos tokens e do site em HTTPS: `docs/LANCAMENTO.md` §3._
+- [ ] **E-mail transacional (Resend):** domínio verificado, templates bonitos (marca) para: pedido recebido, pagamento confirmado, pedido enviado (com rastreio), mensagem de contato para a admin. **[Bre]** conta Resend + DNS do domínio. _Templates prontos (0.15.0); falta conta e DNS: `docs/LANCAMENTO.md` §4._
 - [ ] **Domínio próprio** + HTTPS. **[Bre]** comprar/apontar domínio.
 - [ ] **Credenciais de produção** PagBank e SuperFrete, `*_ENV=production`. **[Bre]**
-- [ ] **Segurança:** trocar senha do banco (Neon) e do painel; revisar CSP para o checkout do PagBank e imagens.
-- [ ] **Dados legais** nas políticas (nome empresarial, CNPJ/CPF, endereço — Decreto 7.962/2013) e decisão de NF-e x DC-e com o contador. **[Bre]**
+- [ ] **Segurança:** trocar senha do banco (Neon) e do painel; revisar CSP para o checkout do PagBank e imagens. _CSP revisada: o checkout redireciona para o PagBank (navegação não é bloqueada pela CSP) e as imagens são servidas pelo próprio site; sem mudança necessária. Falta a Bre trocar as senhas e o AUTH_SECRET: `docs/LANCAMENTO.md` §1._
+- [ ] **Dados legais** nas políticas (nome empresarial, CNPJ/CPF, endereço — Decreto 7.962/2013) e decisão de NF-e x DC-e com o contador. **[Bre]** _Campos prontos em Configurações → Dados da empresa, exibidos no rodapé (0.15.0); falta preencher: `docs/LANCAMENTO.md` §7._
 - [ ] **Cadastro real:** produtos, variações, medidas de embalagem e **fotos reais**. Apagar o produto DEMO. **[Bre]** fotos.
 
 ## Fase 2 — Nível de marca grande

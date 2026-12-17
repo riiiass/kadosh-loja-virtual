@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { rateLimitKey } from "@/lib/rate-limit";
 import { sendEmail } from "@/lib/integrations/email";
 import { env } from "@/lib/env";
+import { contactEmail } from "@/modules/notifications/templates";
 import { done, fail, type ActionState } from "@/lib/action-state";
 
 const schema = z.object({
@@ -13,7 +14,6 @@ const schema = z.object({
   subject: z.string().trim().min(2, "Informe o assunto.").max(120),
   message: z.string().trim().min(10, "Escreva uma mensagem com ao menos 10 caracteres.").max(3000),
 });
-const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
 export async function sendContact(_: ActionState, f: FormData): Promise<ActionState> {
   if (String(f.get("website") ?? "")) return done("Mensagem enviada. Obrigado!"); // campo-isca para robôs
@@ -24,7 +24,8 @@ export async function sendContact(_: ActionState, f: FormData): Promise<ActionSt
   try {
     await prisma.contactMessage.create({ data: p.data });
     if (env.ADMIN_NOTIFY_EMAIL) {
-      await sendEmail(env.ADMIN_NOTIFY_EMAIL, `Contato: ${p.data.subject}`, `<p><strong>${esc(p.data.name)}</strong> (${esc(p.data.email)})</p><p>${esc(p.data.message).replace(/\n/g, "<br>")}</p>`).catch(() => {});
+      const mail = contactEmail(p.data, env.NEXT_PUBLIC_SITE_URL);
+      await sendEmail(env.ADMIN_NOTIFY_EMAIL, mail.subject, mail.html, { replyTo: p.data.email }).catch(() => {});
     }
     return done("Mensagem enviada. Responderemos em breve!");
   } catch (e) {

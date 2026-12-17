@@ -32,6 +32,12 @@ export async function Footer() {
           <p>© {new Date().getFullYear()} KADOSH. Todos os direitos reservados.</p>
         </div>
       </div>
+      {(s.legalName || s.legalDocument || s.legalAddress || s.contactEmail) && (
+        <address className="border-t border-bone/10 px-4 py-5 text-center text-[11px] not-italic leading-relaxed text-bone/60">
+          {[s.legalName, s.legalDocument && `${s.legalDocument.replace(/\D/g, "").length > 11 ? "CNPJ" : "CPF"} ${s.legalDocument}`, s.legalAddress].filter(Boolean).join(" · ")}
+          {s.contactEmail && <> · <a href={`mailto:${s.contactEmail}`} className="hover:text-gold">{s.contactEmail}</a></>}
+        </address>
+      )}
     </footer>
   );
 }
