@@ -7,9 +7,9 @@ Ao terminar cada item: `npm run typecheck`, `npm test`, `npm run build` passando
 ---
 
 ## Fase 0 — Saúde do código (antes de tudo)
-- [ ] Rodar `npm ci`, `npm run typecheck`, `npm test`, `npm run build` e corrigir todos os erros (o código foi escrito sem typecheck rodado).
-- [ ] Remover sobras: `src/components/admin/SalesChart.tsx` e pastas com nome `{...}` se existirem no PC dela.
-- [ ] Conferir o botão de tema claro/escuro do painel (ela relatou que não trocava). Pronto quando: alterna na hora, sobrevive a navegação e a F5.
+- [x] Rodar `npm ci`, `npm run typecheck`, `npm test`, `npm run build` e corrigir todos os erros (o código foi escrito sem typecheck rodado).
+- [x] Remover sobras: `src/components/admin/SalesChart.tsx` e pastas com nome `{...}` se existirem no PC dela.
+- [x] Conferir o botão de tema claro/escuro do painel (ela relatou que não trocava). Pronto quando: alterna na hora, sobrevive a navegação e a F5.
 
 ## Fase 1 — Lançar (vender de verdade)
 - [ ] **Deploy no Netlify** a partir deste repositório (Node 22). Variáveis no painel do Netlify conforme `docs/DEPLOYMENT.md`; `NEXT_PUBLIC_SITE_URL` com https. **[Bre]** criar conta/conectar repo e colar as variáveis.

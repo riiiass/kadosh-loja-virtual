@@ -98,3 +98,9 @@
 ## 0.14.1 — Diárias
 - Funcionários pagos por diária: campo dailyRateCents (substitui salário), fechamento = dias com ponto × diária + bônus − descontos − vales − pagamentos
 - Botão de tema: também atualiza o servidor (router.refresh) para não voltar ao tema anterior
+
+## 0.14.2 — Fase 0 (saúde do código)
+- Primeira verificação fora do PC: `npm ci`, `npm run typecheck`, `npm test` (38 testes) e `npm run build` passam sem erros (Node 22, Next 15.5, Prisma 6.19)
+- tsconfig: `allowJs` fixado (o `next build` reescrevia o arquivo a cada build)
+- `SalesChart.tsx` e pastas `{...}` não existem no repositório (eram sobras só do PC local)
+- Botão de tema do painel conferido no navegador (dev e produção, sistema claro e escuro): alterna na hora, mantém ao navegar e após F5
