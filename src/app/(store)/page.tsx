@@ -7,16 +7,18 @@ import { WholesaleScroll } from "@/components/motion/WholesaleScroll";
 import { Manifesto } from "@/components/motion/Manifesto";
 import { Benefits } from "@/components/store/Benefits";
 import { NewsletterForm } from "@/components/store/NewsletterForm";
+import { getHomeBanners } from "@/modules/banners/queries";
 
 export const dynamic = "force-dynamic";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const { hero, collections } = await getHomeBanners();
   return (
     <>
-      <Hero />
+      <Hero banner={hero} />
       <Ticker />
       <ScrollShowcase />
-      <HorizontalCollections />
+      <HorizontalCollections banners={collections} />
       <FeaturedProducts />
       <WholesaleScroll />
       <Manifesto />

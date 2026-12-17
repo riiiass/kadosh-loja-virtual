@@ -178,14 +178,25 @@ model WebhookEvent {
   @@unique([provider, externalId])
 }
 
+enum BannerPlacement {
+  HERO
+  COLLECTION
+}
+
+/// Banners da home, editados no painel (/admin/banners).
 model Banner {
-  id       String  @id @default(cuid())
-  title    String
-  subtitle String?
-  imageUrl String
-  href     String
-  position Int     @default(0)
-  active   Boolean @default(true)
+  id          String          @id @default(cuid())
+  placement   BannerPlacement @default(HERO)
+  title       String
+  subtitle    String?
+  /// texto do botão (hero) ou rótulo pequeno acima do título (coleção)
+  buttonLabel String?
+  imageUrl    String
+  mediaId     String?
+  href        String
+  position    Int             @default(0)
+  active      Boolean         @default(true)
+  createdAt   DateTime        @default(now())
 }
 
 model ContactMessage {

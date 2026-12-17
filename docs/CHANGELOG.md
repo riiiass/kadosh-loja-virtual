@@ -121,3 +121,9 @@
 - `/api/media/[id]`: fotos públicas com cache de CDN do Netlify (1 ano, imutável); atestados continuam só para a admin, sem cache
 - Loja usa `next/image` (AVIF/WebP, tamanhos responsivos) em cards, galeria, carrinho, mini-carrinho, busca e hero
 - Teste de integração do armazenamento com o servidor local do Netlify Blobs
+
+## 0.17.0 — Fase 2: banners administráveis
+- Banner ganhou `placement` (HERO ou COLLECTION), `buttonLabel`, `mediaId` e `createdAt` (migration `banners`, só acrescenta)
+- Painel: nova tela **Banners** (criar, editar, trocar imagem, ativar/desativar, ordem, excluir)
+- Home: o hero e a faixa "Explore as coleções" usam os banners ativos; sem banner, mantêm o visual padrão
+- Links validados (`modules/banners/validation.ts`): só endereços da loja ou https (bloqueia `javascript:` e similares)

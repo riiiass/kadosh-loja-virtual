@@ -15,3 +15,10 @@ Fotos: enviadas pelo painel, reduzidas no navegador (1600 px, WebP) e guardadas 
 - **Pagamento por diária** (equipe não CLT): devido = dias com ponto × diária + bônus − descontos; saldo = devido − (vales + pagamentos). Faltas e atestados não geram diária; pagamentos extras entram como bônus.
 - **Atestados:** guardados na tabela Media com `private = true`; `/api/media/[id]` só os entrega para administradora logada (404 para os demais) e sem cache. Atestado é dado de saúde (LGPD, art. 11): não registrar CID, acesso só da administração, excluir quando não for mais necessário.
 - Regras puras em `src/modules/hr/calc.ts`, testadas em `tests/unit/hr.test.ts`.
+
+
+## Banners (/admin/banners)
+- **Destaque principal:** foto, título, texto, botão e link do topo da home. Vale o primeiro ativo (menor ordem).
+- **Blocos de coleção:** cartões da faixa "Explore as coleções", na ordem definida.
+- Links aceitos: endereços da loja (`/produtos?...`) ou `https://`. Imagens JPG/PNG/WebP até 3 MB; ao trocar ou excluir, a imagem antiga é apagada.
+- Sem nenhum banner ativo, a home mostra a arte padrão (peixe dourado e os 4 blocos fixos).
