@@ -2,7 +2,6 @@
 import { useMemo, useState } from "react";
 import { ProductGallery } from "./ProductGallery";
 import { ProductPurchase } from "./ProductPurchase";
-import { colorHex } from "@/lib/colors";
 import { imagesForColor } from "@/modules/products/images";
 
 type Img = { url: string; color: string | null };
@@ -16,7 +15,7 @@ export function ProductShowcase({ name, images, purchase, header }: { name: stri
   return (
     <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,560px)_1fr] lg:gap-16">
       <div className="lg:sticky lg:top-28">
-        <ProductGallery key={color} images={shown} name={color ? `${name} — ${color}` : name} fallbackColor={colorHex(color || "Preto")} />
+        <ProductGallery key={color} images={shown} name={color ? `${name} — ${color}` : name} fallbackColor={color || "Preto"} />
       </div>
       <div>
         {header}

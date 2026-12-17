@@ -7,7 +7,6 @@ import { getProductBySlug, getRelatedProducts } from "@/modules/products/queries
 import { productBadges } from "@/modules/products/badges";
 import { toCardVariants } from "@/modules/products/mappers";
 import { getSettings, lowStockThreshold } from "@/modules/settings/service";
-import { colorHex } from "@/lib/colors";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
@@ -25,7 +24,7 @@ export default async function ProductPage({ params }: Props) {
   const available = product.variants.reduce((s, v) => s + Math.max(0, v.stock - v.reserved), 0);
   const lowStock = lowStockThreshold(settings);
   const badges = productBadges({ createdAt: product.createdAt, available }, { lowStock });
-  const mainColor = colorHex(product.variants.find((v) => v.stock - v.reserved > 0)?.color ?? product.variants[0]?.color ?? "Preto");
+  const mainColor = product.variants.find((v) => v.stock - v.reserved > 0)?.color ?? product.variants[0]?.color ?? "Preto";
 
   const tabs = [
     { id: "desc", title: "Descrição", body: product.description },

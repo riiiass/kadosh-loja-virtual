@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ShirtArt } from "@/components/ui/ShirtArt";
+import { OfficialShirt } from "@/components/ui/OfficialShirt";
 
 type Tab = { id: string; title: string; body: React.ReactNode };
 
@@ -39,9 +39,7 @@ export function ProductTabs({ tabs, detailImage, fallbackColor }: { tabs: Tab[];
           // close da estampa: a foto principal ampliada na altura do peito
           <Image src={detailImage} alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" className="origin-[50%_42%] scale-[1.9] object-cover" />
         ) : (
-          <div className="absolute inset-0 overflow-hidden" aria-hidden>
-            <ShirtArt color={fallbackColor} className="absolute left-1/2 top-[-30%] w-[115%] max-w-none -translate-x-1/2" />
-          </div>
+          <OfficialShirt color={fallbackColor} sizes="(max-width: 1024px) 100vw, 50vw" label={false} className="origin-[50%_42%] scale-[1.9]" />
         )}
         <span className="absolute bottom-3 left-3 bg-white/90 px-2 py-1 text-[10px] uppercase tracking-widest text-bronze">Detalhe da estampa</span>
       </div>

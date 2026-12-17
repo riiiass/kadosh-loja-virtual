@@ -153,3 +153,8 @@
 - Cores: "Azul" agora é o azul-marinho das peças e "Nude" foi ajustado ao tom das fotos
 - Página 9 do PDF: a foto nude é de outra estampa; não foi usada (ver `catalogo/LEIA-ME.md`)
 - Decisões da Bre: categoria nova **Unissex** (criada pelo importador; link no menu, na busca e em Coleções), tamanhos P/M/G/GG, estoque inicial 1000 por variação (camisetas lisas prontas, estampa feita sob encomenda), publicadas; "Jesus, Meu Melhor Amigo" só em preta e azul
+
+## 0.20.1 — Foto oficial no lugar do desenho
+- Pedido da Bre: o desenho da camiseta (`ShirtArt`, removido) foi trocado por **fotos oficiais da KADOSH** (`public/img/camiseta-oficial-{preta,azul,nude}.webp`, estampa "Jesus é a Luz do Mundo") onde o produto ainda não tem foto: card, galeria, arara e close de detalhe
+- A foto escolhida segue a cor da variação (azul → azul; cores claras → nude; escuras → preta) e sempre leva a etiqueta **"Foto ilustrativa"**, porque a estampa não é a do produto
+- `next.config.mjs`: `next/image` também aceita `/img/**`

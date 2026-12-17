@@ -4,8 +4,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { formatBRL } from "@/lib/utils";
-import { colorHex } from "@/lib/colors";
-import { ShirtArt } from "@/components/ui/ShirtArt";
+import { OfficialShirt } from "@/components/ui/OfficialShirt";
 import type { Badge } from "@/modules/products/badges";
 
 export type RackItem = {
@@ -62,7 +61,9 @@ export function ProductRack({ items }: { items: RackItem[] }) {
                     <Image src={p.imageUrl} alt="" fill sizes="230px" className="object-cover" />
                   </span>
                 ) : (
-                  <ShirtArt color={colorHex(p.color)} className="w-full drop-shadow-[0_18px_18px_rgba(8,8,8,.28)]" />
+                  <span className="relative block aspect-[4/5] overflow-hidden rounded-t-[40%_12%] bg-white shadow-[0_18px_30px_-12px_rgba(8,8,8,.35)]">
+                    <OfficialShirt color={p.color} sizes="230px" />
+                  </span>
                 )}
                 {p.badges[0] && (
                   <span className={`absolute right-3 top-6 rotate-6 px-2 py-1 text-[10px] font-semibold uppercase tracking-wider shadow ${TAG[p.badges[0].kind]}`}>{p.badges[0].label}</span>

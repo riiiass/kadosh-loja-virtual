@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ZoomIn, X } from "lucide-react";
-import { ShirtArt } from "@/components/ui/ShirtArt";
+import { OfficialShirt } from "@/components/ui/OfficialShirt";
 
 /**
  * Galeria do produto: miniaturas na lateral (no celular, embaixo), foto grande e zoom em tela cheia.
@@ -22,8 +22,8 @@ export function ProductGallery({ images, name, fallbackColor }: { images: { url:
 
   if (images.length === 0) {
     return (
-      <div className="flex aspect-[4/5] items-center justify-center rounded-sm bg-[#EFEAE0] p-10">
-        <ShirtArt color={fallbackColor} title={`${name} (ilustração; foto em breve)`} className="w-full max-w-[380px] drop-shadow-[0_24px_24px_rgba(8,8,8,.25)]" />
+      <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-[#EFEAE0]">
+        <OfficialShirt color={fallbackColor} sizes="(max-width: 1024px) 100vw, 560px" />
       </div>
     );
   }

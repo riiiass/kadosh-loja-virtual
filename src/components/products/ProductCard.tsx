@@ -6,7 +6,7 @@ import { Plus, X } from "lucide-react";
 import { formatBRL } from "@/lib/utils";
 import { colorHex, sortSizes } from "@/lib/colors";
 import { useCart } from "@/components/cart/CartProvider";
-import { ShirtArt } from "@/components/ui/ShirtArt";
+import { OfficialShirt } from "@/components/ui/OfficialShirt";
 
 type V = { id: string; color: string; size: string; available: number };
 type Props = {
@@ -37,7 +37,7 @@ export function ProductCard({ slug, name, retailPriceCents, wholesalePriceCents,
               {secondImageUrl && <Image src={secondImageUrl} alt="" fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="object-cover opacity-0 transition duration-500 group-hover:opacity-100" />}
             </>
           ) : (
-            <span className="flex h-full items-center justify-center p-6"><ShirtArt color={colorHex(color ?? "Preto")} className="w-full max-w-[220px] drop-shadow-[0_14px_14px_rgba(8,8,8,.2)] transition duration-700 group-hover:scale-105" /></span>
+            <OfficialShirt color={color ?? "Preto"} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="transition duration-700 group-hover:scale-105" />
           )}
         </Link>
         {soldOut && <span className="absolute left-2 top-2 bg-ink px-2 py-1 text-[10px] uppercase tracking-wider text-bone">Esgotado</span>}
