@@ -12,11 +12,16 @@ type Option = { id: number; name: string; company: string; priceCents: number; d
 const STEPS = ["Seus dados", "Entrega", "Pagamento"];
 const field = "w-full border border-ink/25 bg-white px-3 py-2.5 text-sm";
 
-export function CheckoutFlow() {
+type Fields = { name: string; email: string; cpf: string; phone: string; zip: string; street: string; number: string; complement: string; district: string; city: string; state: string };
+/** Dados da cliente logada (vêm do servidor). Sem conta, o checkout funciona igual. */
+export type CheckoutPrefill = { values: Fields; hasSavedAddress: boolean };
+
+export function CheckoutFlow({ prefill }: { prefill?: CheckoutPrefill }) {
   const { items, ready } = useCart();
   const [step, setStep] = useState(1);
   const [view, setView] = useState<CartView | null>(null);
-  const [f, setF] = useState({ name: "", email: "", cpf: "", phone: "", zip: "", street: "", number: "", complement: "", district: "", city: "", state: "" });
+  const [f, setF] = useState<Fields>(prefill?.values ?? { name: "", email: "", cpf: "", phone: "", zip: "", street: "", number: "", complement: "", district: "", city: "", state: "" });
+  const [saveAddr, setSaveAddr] = useState(!!prefill && !prefill.hasSavedAddress);
   const [options, setOptions] = useState<Option[]>([]);
   const [quoting, setQuoting] = useState(false);
   const [quoteError, setQuoteError] = useState("");
@@ -92,6 +97,7 @@ export function CheckoutFlow() {
           items, shippingServiceId: chosen,
           customer: { name: f.name, email: f.email, phone: f.phone, cpf: f.cpf },
           address: { zip: f.zip, state: f.state, city: f.city, district: f.district, street: f.street, number: f.number, complement: f.complement || undefined },
+          saveAddress: prefill ? saveAddr : undefined,
         }),
       });
       const data = await res.json();
@@ -119,6 +125,7 @@ export function CheckoutFlow() {
         {step === 1 && (
           <form onSubmit={next1} className="space-y-4 bg-white p-6">
             <h2 className="font-serif text-2xl">Seus dados</h2>
+            {!prefill && <p className="text-sm text-bronze">Já tem conta? <Link href="/conta/entrar?voltar=/checkout" className="font-semibold text-ink underline underline-offset-4">Entre</Link> para preencher mais rápido, ou continue sem conta.</p>}
             <label className="block text-sm">Nome completo<input required autoComplete="name" value={f.name} onChange={(e) => set("name", e.target.value)} className={field} /></label>
             <label className="block text-sm">E-mail<input required type="email" autoComplete="email" value={f.email} onChange={(e) => set("email", e.target.value)} className={field} /></label>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -144,6 +151,9 @@ export function CheckoutFlow() {
               <label className="block text-sm">Cidade<input required autoComplete="address-level2" value={f.city} onChange={(e) => set("city", e.target.value)} className={field} /></label>
               <label className="block text-sm">UF<input required maxLength={2} autoComplete="address-level1" value={f.state} onChange={(e) => set("state", e.target.value.toUpperCase())} className={field} /></label>
             </div>
+            {prefill && (
+              <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={saveAddr} onChange={(e) => setSaveAddr(e.target.checked)} className="accent-[#C9A15A]" /> Salvar este endereço na minha conta</label>
+            )}
 
             <fieldset>
               <legend className="mb-2 text-sm font-semibold">Modalidade de entrega</legend>

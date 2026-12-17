@@ -75,7 +75,7 @@ export function Header() {
 
           <div className="flex items-center gap-5">
             <button onClick={() => setSearch(true)} aria-label="Pesquisar" className="transition hover:text-gold"><Search size={20} /></button>
-            <Link href="/pedidos" aria-label="Acompanhar pedido" title="Acompanhar pedido" className="hidden transition hover:text-gold sm:block"><User size={20} /></Link>
+            <Link href="/conta" aria-label="Minha conta" title="Minha conta" className="hidden transition hover:text-gold sm:block"><User size={20} /></Link>
             <button onClick={openDrawer} aria-label="Abrir carrinho" className="relative transition hover:text-gold"><ShoppingBag size={20} /><CartBadge /></button>
             <button onClick={() => setMenu(true)} aria-label="Abrir menu" className="lg:hidden"><Menu size={24} /></button>
           </div>
@@ -121,7 +121,10 @@ export function Header() {
                   </motion.li>
                 ))}
               </ul>
-              <Link href="/pedidos" onClick={() => setMenu(false)} className="mt-auto flex items-center gap-2 text-sm text-bone/80"><User size={18} /> Acompanhar pedido</Link>
+              <div className="mt-auto space-y-3 text-sm text-bone/80">
+                <Link href="/conta" onClick={() => setMenu(false)} className="flex items-center gap-2"><User size={18} /> Minha conta</Link>
+                <Link href="/pedidos" onClick={() => setMenu(false)} className="block pl-[26px]">Acompanhar pedido</Link>
+              </div>
             </motion.aside>
           </>
         )}

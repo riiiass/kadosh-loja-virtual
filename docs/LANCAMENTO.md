@@ -48,7 +48,7 @@ Copie o resultado para `AUTH_SECRET` no `.env` (e use o mesmo no Netlify).
 
 ## 2. Publicar no Netlify
 
-O administrador e as categorias já existem no banco de produção. Antes do primeiro deploy, aplique as migrations novas (só acrescentam colunas, não apagam nada). No PowerShell, com o `.env` apontando para o Neon:
+O administrador e as categorias já existem no banco de produção. Antes do primeiro deploy, aplique as migrations novas (fotos, banners e Minha conta — só acrescentam tabelas e colunas, não apagam nada). No PowerShell, com o `.env` apontando para o Neon:
 ```
 npx prisma migrate deploy
 ```

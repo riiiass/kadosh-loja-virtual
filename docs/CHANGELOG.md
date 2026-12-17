@@ -134,3 +134,13 @@
 - Página de produto: miniaturas na lateral, zoom em tela cheia (Esc fecha), selos, link "Guia de medidas" que abre a aba de medidas, item "Trocas e devoluções" na faixa de confiança, abas (Descrição, Tecido e cuidados, Medidas, Entrega e trocas) com imagem de detalhe (2ª foto ou desenho) e "Você também pode gostar" (mesma categoria)
 - Mais cores no mapa `lib/colors.ts` (off-white, vinho, cinza, azul, verde, rosa, nude etc.)
 - Teste de integração tira da loja o produto de teste ao terminar
+
+## 0.19.0 — Fase 2: Minha conta (e-mail e senha)
+- Loja: `/conta/cadastro`, `/conta/entrar`, `/conta/esqueci-senha`, `/conta/nova-senha`, e área logada com **Meus pedidos**, **Endereços** (principal, editar, excluir; CEP preenche o endereço) e **Meus dados** (nome, telefone, CPF, trocar senha, excluir conta)
+- Checkout: logada, nome/e-mail/CPF/telefone e endereço principal vêm preenchidos; opção "Salvar este endereço na minha conta"; o pedido fica ligado à conta (definido no servidor)
+- Sessão com escopo (`lib/session.ts`): token de cliente não abre o painel e vice-versa; tokens de admin antigos continuam válidos
+- Segurança: limite de tentativas no login/cadastro/recuperação; link de nova senha guardado só como hash, 1 h, uso único; trocar senha derruba outras sessões; redirecionamento pós-login só para páginas internas
+- E-mails: boas-vindas e "Crie uma nova senha" (precisam do Resend configurado)
+- Cabeçalho e rodapé: link "Minha conta" (o "Acompanhar pedido" continua)
+- Migration `minha_conta` (só acrescenta: tabelas `Address` e `PasswordReset`, coluna `User.passwordChangedAt`)
+- Testes: `tests/unit/account.test.ts` e `tests/integration/account.test.ts`

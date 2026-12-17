@@ -4,7 +4,7 @@ import { getSettings } from "@/modules/settings/service";
 
 const cols = [
   { title: "Institucional", links: [["Sobre a marca", "/sobre"], ["Política de privacidade", "/politicas/privacidade"], ["Trocas e devoluções", "/politicas/trocas"], ["Termos de uso", "/politicas/termos"]] },
-  { title: "Ajuda", links: [["Formas de pagamento", "/politicas/pagamentos"], ["Política de entrega", "/politicas/entrega"], ["Acompanhar pedido", "/pedidos"], ["Fale conosco", "/contato"]] },
+  { title: "Ajuda", links: [["Formas de pagamento", "/politicas/pagamentos"], ["Política de entrega", "/politicas/entrega"], ["Minha conta", "/conta"], ["Acompanhar pedido", "/pedidos"], ["Fale conosco", "/contato"]] },
 ];
 
 export async function Footer() {
