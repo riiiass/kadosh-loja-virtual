@@ -4,6 +4,7 @@ import { getShippingOptions } from "@/modules/shipping/service";
 import { createCheckout } from "@/lib/integrations/pagbank/client";
 import type { CheckoutInput } from "@/lib/validations/checkout";
 import { OrderError } from "./errors";
+import { sendOrderReceivedEmail } from "@/modules/notifications/orders";
 
 export const RESERVATION_MINUTES = 30;
 
@@ -76,6 +77,7 @@ export async function startPayment(order: Awaited<ReturnType<typeof createOrder>
       expiresAt: order.expiresAt!,
     });
     await prisma.payment.updateMany({ where: { orderId: order.id, externalId: null }, data: { provider: "pagbank", preferenceId: checkout.id, checkoutUrl: checkout.payUrl } });
+    await sendOrderReceivedEmail(order, checkout.payUrl).catch((e) => console.error("[email pedido recebido]", e));
     return checkout.payUrl;
   } catch (e) {
     await cancelPendingOrder(order.id, "Falha ao criar o pagamento");

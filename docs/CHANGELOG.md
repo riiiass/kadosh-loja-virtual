@@ -98,3 +98,18 @@
 ## 0.14.1 — Diárias
 - Funcionários pagos por diária: campo dailyRateCents (substitui salário), fechamento = dias com ponto × diária + bônus − descontos − vales − pagamentos
 - Botão de tema: também atualiza o servidor (router.refresh) para não voltar ao tema anterior
+
+## 0.14.2 — Fase 0 (saúde do código)
+- Primeira verificação fora do PC: `npm ci`, `npm run typecheck`, `npm test` (38 testes) e `npm run build` passam sem erros (Node 22, Next 15.5, Prisma 6.19)
+- tsconfig: `allowJs` fixado (o `next build` reescrevia o arquivo a cada build)
+- `SalesChart.tsx` e pastas `{...}` não existem no repositório (eram sobras só do PC local)
+- Botão de tema do painel conferido no navegador (dev e produção, sistema claro e escuro): alterna na hora, mantém ao navegar e após F5
+
+## 0.15.0 — Fase 1 (preparação para lançar)
+- Prisma gera também o motor `rhel-openssl-3.0.x`, usado pelas funções do Netlify
+- E-mails transacionais com a identidade da marca (`modules/notifications/templates.ts`): pedido recebido (novo, com link de pagamento), pagamento confirmado (+ aviso para a admin), pedido enviado com rastreio, contato para a admin (responder vai direto para a cliente via `reply_to`)
+- Configurações → Dados da empresa (nome empresarial, CNPJ/CPF, endereço), mostrados no rodapé (Decreto 7.962/2013)
+- Teste de integração do pedido (`tests/integration/order-flow.test.ts`): reserva, pagamento aprovado, idempotência do webhook, baixa de estoque, e-mails, atacado, valor divergente e reserva vencida. Só roda com `TEST_DATABASE_URL`
+- CI: Postgres descartável + `prisma migrate deploy` para rodar o teste de integração
+- Banco de produção conferido: migrations e seed já aplicados
+- Novo `docs/LANCAMENTO.md`: passo a passo (Windows) dos itens que dependem da dona

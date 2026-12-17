@@ -5,12 +5,10 @@ import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
 import { NEXT_STATUS, STATUS_LABEL } from "@/lib/order-status";
 import { cancelPendingOrder } from "@/modules/orders/service";
-import { sendEmail } from "@/lib/integrations/email";
-import { env } from "@/lib/env";
+import { sendOrderShippedEmail } from "@/modules/notifications/orders";
 import { done, fail, type ActionState } from "@/lib/action-state";
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
-const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
 export async function updateOrderStatus(_: ActionState, f: FormData): Promise<ActionState> {
   const admin = await requireAdmin();
@@ -33,9 +31,8 @@ export async function updateOrderStatus(_: ActionState, f: FormData): Promise<Ac
   console.info(`[admin] pedido #${order.number}: ${order.status} → ${next} (${admin.email})`);
 
   if (next === "SHIPPED") {
-    const code = tracking || order.trackingCode;
-    await sendEmail(order.customerEmail, `Seu pedido #${order.number} foi enviado`,
-      `<p>Olá, ${esc(order.customerName)}!</p><p>Seu pedido <strong>#${order.number}</strong> foi enviado. Código de rastreamento: <strong>${esc(code ?? "")}</strong>.</p><p>Acompanhe: <a href="${env.NEXT_PUBLIC_SITE_URL}/pedido/${order.id}">${env.NEXT_PUBLIC_SITE_URL}/pedido/${order.id}</a></p>`)
+    const quote = order.shippingQuote as { company?: string; name?: string } | null;
+    await sendOrderShippedEmail({ ...order, trackingCode: tracking || order.trackingCode || "", carrier: [quote?.company, quote?.name].filter(Boolean).join(" ") || undefined })
       .catch((e) => console.error("[email enviado]", e));
   }
   revalidatePath("/admin", "layout");

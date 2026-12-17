@@ -18,6 +18,14 @@ export default async function SettingsPage() {
             <label className={labelCls}>Instagram (usuário ou link)<input name="instagram" defaultValue={s.instagram} className={input} /></label>
           </div>
         </Card>
+        <Card title="Dados da empresa (obrigatórios por lei)">
+          <p className={`${hint} mb-4`}>O Decreto 7.962/2013 exige que a loja virtual mostre nome empresarial, CNPJ (ou CPF), endereço e contato. Aparecem no rodapé de todas as páginas.</p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className={labelCls}>Nome empresarial (razão social ou nome completo)<input name="legalName" defaultValue={s.legalName} className={input} /></label>
+            <label className={labelCls}>CNPJ ou CPF<input name="legalDocument" defaultValue={s.legalDocument} className={input} /></label>
+            <label className={`${labelCls} sm:col-span-2`}>Endereço físico completo<input name="legalAddress" defaultValue={s.legalAddress} className={input} placeholder="Rua, número, bairro, cidade/UF, CEP" /></label>
+          </div>
+        </Card>
         <Card title="Meta de vendas">
           <label className={`${labelCls} max-w-xs`}>Meta de faturamento mensal (R$)<input name="salesTargetMonthly" inputMode="decimal" defaultValue={s.salesTargetMonthly} className={input} placeholder="10.000,00" /><span className={hint}>Aparece no painel com o percentual alcançado no mês.</span></label>
         </Card>
