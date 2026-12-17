@@ -1,0 +1,41 @@
+import { getSettings } from "@/modules/settings/service";
+import { saveSettings } from "@/modules/admin/settings-actions";
+import { ActionForm } from "@/components/admin/ActionForm";
+import { Card, PageHeader, hint, input, labelCls } from "@/components/admin/ui";
+
+export const metadata = { title: "Configurações" };
+
+export default async function SettingsPage() {
+  const s = await getSettings();
+  return (
+    <>
+      <PageHeader title="Configurações" subtitle="Contatos, textos institucionais e políticas exibidos no site." />
+      <ActionForm action={saveSettings} className="space-y-6" submit="Salvar configurações">
+        <Card title="Contato e redes">
+          <div className="grid gap-4 sm:grid-cols-3">
+            <label className={labelCls}>E-mail de contato<input name="contactEmail" type="email" defaultValue={s.contactEmail} className={input} /></label>
+            <label className={labelCls}>WhatsApp (só números, com DDD)<input name="whatsapp" defaultValue={s.whatsapp} className={input} placeholder="5585999999999" /><span className={hint}>Aparece no rodapé como canal de dúvidas, não para fechar pedidos.</span></label>
+            <label className={labelCls}>Instagram (usuário ou link)<input name="instagram" defaultValue={s.instagram} className={input} /></label>
+          </div>
+        </Card>
+        <Card title="Meta de vendas">
+          <label className={`${labelCls} max-w-xs`}>Meta de faturamento mensal (R$)<input name="salesTargetMonthly" inputMode="decimal" defaultValue={s.salesTargetMonthly} className={input} placeholder="10.000,00" /><span className={hint}>Aparece no painel com o percentual alcançado no mês.</span></label>
+        </Card>
+        <Card title="Estoque">
+          <label className={`${labelCls} max-w-xs`}>Avisar estoque baixo a partir de (un.)<input name="lowStockThreshold" type="number" min={0} defaultValue={s.lowStockThreshold || 5} className={input} /></label>
+        </Card>
+        <Card title="Página Sobre">
+          <label className={labelCls}>Texto da marca<textarea name="aboutText" rows={6} defaultValue={s.aboutText} className={input} /><span className={hint}>Em branco, a página usa um texto padrão. Separe parágrafos com uma linha em branco.</span></label>
+        </Card>
+        <Card title="Políticas">
+          <p className={`${hint} mb-4`}>Revise os textos antes de publicar (ideal com apoio jurídico). Páginas sem texto mostram “conteúdo em elaboração”.</p>
+          <div className="space-y-4">
+            {([["policy_privacidade", "Política de privacidade"], ["policy_trocas", "Trocas e devoluções"], ["policy_termos", "Termos de uso"], ["policy_entrega", "Política de entrega"], ["policy_pagamentos", "Política de pagamentos"]] as const).map(([k, l]) => (
+              <label key={k} className={labelCls}>{l}<textarea name={k} rows={5} defaultValue={s[k]} className={input} /></label>
+            ))}
+          </div>
+        </Card>
+      </ActionForm>
+    </>
+  );
+}

@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-bone text-ink font-sans antialiased; }
+  :focus-visible { outline: 2px solid #C9A15A; outline-offset: 2px; }
+}
+@layer components {
+  .btn-gold { @apply inline-flex items-center gap-2 bg-gold px-6 py-3 text-xs font-semibold uppercase tracking-wider text-ink transition hover:bg-[#b88f4a]; }
+  .btn-outline { @apply inline-flex items-center gap-2 border border-ink px-4 py-2 text-xs font-semibold uppercase tracking-wider transition hover:bg-ink hover:text-bone; }
+  .section-title { @apply font-serif text-3xl md:text-4xl; }
+}
+
+/* Microinterações */
+.btn-gold svg, .btn-outline svg { transition: transform .25s ease; }
+.btn-gold:hover svg, .btn-outline:hover svg { transform: translateX(4px); }
+.btn-gold:active { transform: scale(.97); }
+.link-underline { position: relative; }
+.link-underline::after {
+  content: ""; position: absolute; left: 0; bottom: -4px; height: 1px; width: 100%;
+  background: #C9A15A; transform: scaleX(0); transform-origin: left; transition: transform .3s ease;
+}
+.link-underline:hover::after, .link-underline[aria-current="page"]::after { transform: scaleX(1); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee { animation: marquee 22s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Painel administrativo: tema claro (padrão) e escuro. Cores de série validadas para contraste ≥ 3:1. */
+.admin {
+  --adm-bg: 246 243 236; --adm-surface: 255 255 255; --adm-surface2: 250 247 240;
+  --adm-text: 26 23 18; --adm-muted: 125 107 80; --adm-line: 26 23 18;
+  --adm-series: 169 130 47; --adm-side-from: 255 255 255; --adm-side-to: 243 231 207; --adm-shadow: 90 70 30;
+}
+.admin[data-theme="dark"] {
+  --adm-bg: 14 14 16; --adm-surface: 23 23 26; --adm-surface2: 31 31 35;
+  --adm-text: 245 241 232; --adm-muted: 168 151 122; --adm-line: 245 241 232;
+  --adm-series: 184 146 74; --adm-side-from: 20 20 22; --adm-side-to: 36 29 18; --adm-shadow: 0 0 0;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  .admin:not([data-theme="light"]) {
+    --adm-bg: 14 14 16; --adm-surface: 23 23 26; --adm-surface2: 31 31 35;
+    --adm-text: 245 241 232; --adm-muted: 168 151 122; --adm-line: 245 241 232;
+    --adm-series: 184 146 74; --adm-side-from: 20 20 22; --adm-side-to: 36 29 18; --adm-shadow: 0 0 0;
+    color-scheme: dark;
+  }
+}

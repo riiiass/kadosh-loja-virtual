@@ -1,0 +1,100 @@
+# Changelog
+## 0.1.0
+- Estrutura inicial, schema Prisma (produtos, variações, estoque, pedidos, pagamentos, webhooks, banners)
+- Motor de precificação varejo/atacado com testes
+
+## 0.2.0 — Fase 2 (identidade visual)
+- Tailwind com a paleta KADOSH; fontes Cormorant Garamond e Jost
+- Barra de benefícios, cabeçalho, rodapé e logo
+- Home: hero, coleções, destaques (lidos do banco), benefícios, institucional e newsletter funcional (server action + Zod)
+- O botão "Comprar pelo WhatsApp" do carrinho da referência foi omitido: o briefing proíbe WhatsApp para finalizar pedidos
+
+## 0.2.1 — Movimento e microinterações
+- Dependência: framer-motion (animações de entrada, gaveta mobile, parallax)
+- Header fixo que encolhe ao rolar; menu mobile em gaveta; sublinhado dourado nos links
+- Hero com texto revelado linha a linha e peixe desenhado em traço; parallax suave
+- Entradas ao rolar (Reveal), cards com elevação e "Ver produto", coleções com preenchimento no hover
+- Respeita prefers-reduced-motion
+
+## 0.3.0 — Fase 3 (produtos)
+- Catálogo /produtos: filtros (categoria, tamanho, cor, preço, disponibilidade) e ordenação, via URL
+- Página de produto: galeria, cores, tamanhos, estoque por variação, quantidade, preço de atacado com barra de progresso (usa o motor de precificação)
+- Abas de descrição, tecido/cuidados e tabela de medidas (campos novos em Product)
+- Seed de desenvolvimento com 1 produto DEMO
+- Botão "Adicionar ao carrinho" desativado até a Fase 5
+
+## 0.4.0 — Carrinho
+- Carrinho persistido no navegador (localStorage), sincronizado entre abas; contador animado no cabeçalho
+- POST /api/cart/price: preços e estoque calculados no servidor a partir de ids e quantidades (o navegador não envia preço)
+- Página /carrinho: agrupamento por modelo, mensagens dinâmicas de atacado, economia, ajuste automático por estoque
+- Página do produto: adiciona ao carrinho; unidades já no carrinho contam para o atacado
+- Testes: operações do carrinho
+
+## 0.5.0 — Checkout, frete e pagamento
+- Checkout em 3 etapas (dados, entrega, pagamento), CEP com preenchimento automático, CPF validado
+- Frete real via Melhor Envio (recotado no servidor); Mercado Pago Checkout Pro (Pix e cartão)
+- Pedido criado com snapshot de preços e reserva de estoque atômica (30 min); liberação de reservas expiradas
+- Webhook autenticado, idempotente, com consulta à API oficial e conferência de valor
+- Página do pedido com atualização automática; e-mail de confirmação (Resend) quando configurado
+- Schema: medidas de envio no produto; expiresAt/paidAt no pedido; preferenceId/checkoutUrl no pagamento
+
+## 0.6.0 — Experiência estilo grandes marcas
+- Símbolo do peixe (ichthys) redesenhado e reutilizado no logo e no hero
+- Hero em tela cheia, faixa editorial em rolagem, atalhos Masculino/Feminino
+- Cabeçalho: mega menu no desktop, esconde ao descer e volta ao subir, busca em painel com sugestões ao vivo
+- Carrinho lateral (abre ao adicionar), card de produto com troca de cor e compra rápida por tamanho, segunda foto no hover
+- Catálogo: busca por texto e chips de filtros ativos removíveis; barra de compra fixa no celular na página do produto
+
+## 0.7.0 — Narrativa ao rolar (estilo Apple)
+- Logo: peixe dourado preenchido (corpo, cauda, olho e guelra)
+- Vitrine fixa: a peça gira em 3D, troca de cor e dá zoom no símbolo conforme a rolagem
+- Coleções em rolagem horizontal guiada pela rolagem vertical
+- Seção do atacado: contador de 1 a 10 peças que "acende" e libera o preço de atacado
+- Manifesto com palavras que acendem ao rolar; barra de progresso, voltar ao topo e transição entre páginas
+- Tudo respeita "reduzir movimento" (versões estáticas)
+
+## 0.8.0 — Painel administrativo
+- Login seguro, painel com vendas reais, pedidos, produtos (fotos e variações), categorias, estoque com histórico, clientes, mensagens e configurações
+- Páginas públicas: Sobre, Contato (salva no banco e avisa por e-mail), Coleções, Políticas (editáveis no painel), Acompanhar pedido
+- Rodapé e links sem páginas mortas; WhatsApp só como canal opcional de dúvidas
+
+## 0.9.0 — Fase 7 (finalização)
+- Cabeçalhos de segurança (CSP, HSTS, etc.), .gitignore, Netlify (netlify.toml + função agendada), CI no GitHub Actions
+- Testes: dinheiro, slug, máscaras, status de pedido, senha e sessão
+- Documentação: ARCHITECTURE, DATABASE, BUSINESS_RULES, DEPLOYMENT
+
+## 0.10.0 — Frete com SuperFrete
+- Melhor Envio substituído pela SuperFrete (cotação por produtos, seguro pelo valor, recotação no servidor)
+- Variáveis: SUPERFRETE_TOKEN, SUPERFRETE_ENV, SHIPPING_ORIGIN_ZIP, SHIPPING_CONTACT_EMAIL
+
+## 0.11.0 — Pagamento com PagBank
+- Mercado Pago substituído pelo Checkout PagBank (Pix e cartão até 6x)
+- Webhook /api/webhooks/pagbank: assinatura SHA-256, idempotência, consulta do pedido na API oficial
+- Módulo de pagamentos independente do provedor (PaymentUpdate)
+- Variáveis: PAGBANK_TOKEN, PAGBANK_ENV
+
+## 0.12.0 — Logo oficial
+- Logo trocada pela oficial da marca (peixe dourado em traço + KADOSH espaçado); favicon com o peixe
+
+## 0.12.1 — Correção
+- Checkout: a opção de frete escolhida não é mais apagada ao ir para a revisão (erro "Expected number, received null"); mensagem de validação em português
+
+## 0.12.2 — Ajustes de compra
+- Página do produto: foto limitada a ~460 px (4:5), miniaturas abaixo, galeria fixa ao rolar no desktop
+- PagBank: URLs de retorno só enviadas em HTTPS (evita recusa em localhost); conferência de valor usa o valor do pedido, sem juros de parcelamento
+
+## 0.13.0 — Novo visual do painel
+- Painel no estilo dashboard: menu lateral em gradiente, cards arredondados, busca no topo, tema claro/escuro (salvo em cookie, respeita o sistema)
+- Início do painel: boas-vindas, indicadores, rosca de enviados, atividade dos últimos 7 dias, faturamento da semana, pedidos recentes, calendário de vendas e fila de envio — tudo com dados reais
+- Gráficos em SVG puro, cor de série validada para contraste nos dois temas
+
+## 0.14.0 — Painel estilo CRM + Funcionários
+- Painel: menu lateral escuro com ações rápidas, busca com Ctrl/⌘+K, botão "+" de criação, indicadores com variação, funil de pedidos, meta de vendas (velocímetro + barras do ano), desempenho da equipe, lembretes de hoje e linha do tempo
+- Novo módulo Funcionários: cadastro, ponto, produção, faltas e atestados (anexo privado), pagamentos/vales/bônus/descontos e fechamento mensal
+- Configurações: meta de faturamento mensal
+- Schema: Employee, Absence, EmployeePayment, ProductionEntry, TimeEntry; Media.private
+- next.config: limite de 4 MB para Server Actions (envio de atestados)
+
+## 0.14.1 — Diárias
+- Funcionários pagos por diária: campo dailyRateCents (substitui salário), fechamento = dias com ponto × diária + bônus − descontos − vales − pagamentos
+- Botão de tema: também atualiza o servidor (router.refresh) para não voltar ao tema anterior

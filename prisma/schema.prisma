@@ -1,0 +1,309 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAID
+  PROCESSING
+  READY_TO_SHIP
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  REFUNDED
+}
+enum PricingMode {
+  RETAIL
+  WHOLESALE
+}
+enum StockMovementType {
+  IN
+  OUT
+  ADJUSTMENT
+  RESERVE
+  RELEASE
+}
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  phone        String?
+  cpf          String?
+  role         Role     @default(CUSTOMER)
+  orders       Order[]
+  createdAt    DateTime @default(now())
+}
+
+model Category {
+  id       String    @id @default(cuid())
+  name     String
+  slug     String    @unique
+  products Product[]
+}
+
+model Product {
+  id                String    @id @default(cuid())
+  name              String
+  slug              String    @unique
+  description       String
+  categoryId        String
+  category          Category  @relation(fields: [categoryId], references: [id])
+  retailPriceCents  Int
+  wholesalePriceCents Int
+  wholesaleMinQty   Int       @default(10)
+  published         Boolean   @default(false)
+  archived          Boolean   @default(false)
+  fabricCare        String?
+  sizeGuide         String?
+  // Medidas da peça embalada, usadas na cotação de frete. Valores padrão PROVISÓRIOS: confirmar com a marca.
+  weightGrams       Int       @default(250)
+  lengthCm          Int       @default(30)
+  widthCm           Int       @default(25)
+  heightCm          Int       @default(4)
+  images            ProductImage[]
+  variants          ProductVariant[]
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  mediaId   String?
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  position  Int     @default(0)
+}
+
+model ProductVariant {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  sku       String  @unique
+  color     String
+  size      String
+  stock     Int     @default(0)
+  reserved  Int     @default(0)
+  active    Boolean @default(true)
+  movements StockMovement[]
+  @@unique([productId, color, size])
+}
+
+model StockMovement {
+  id        String            @id @default(cuid())
+  variantId String
+  variant   ProductVariant    @relation(fields: [variantId], references: [id])
+  type      StockMovementType
+  quantity  Int
+  reason    String?
+  orderId   String?
+  createdAt DateTime          @default(now())
+}
+
+model Order {
+  id            String      @id @default(cuid())
+  number        Int         @unique @default(autoincrement())
+  userId        String?
+  user          User?       @relation(fields: [userId], references: [id])
+  status        OrderStatus @default(PENDING_PAYMENT)
+  subtotalCents Int
+  discountCents Int         @default(0)
+  shippingCents Int
+  totalCents    Int
+  customerName  String
+  customerEmail String
+  customerPhone String
+  customerCpf   String?
+  address       Json
+  shippingQuote Json
+  items         OrderItem[]
+  payments      Payment[]
+  trackingCode  String?
+  expiresAt     DateTime?
+  paidAt        DateTime?
+  adminNote     String?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}
+
+model OrderItem {
+  id             String      @id @default(cuid())
+  orderId        String
+  order          Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId      String
+  variantId      String
+  productName    String
+  sku            String
+  color          String
+  size           String
+  quantity       Int
+  unitPriceCents Int
+  pricingMode    PricingMode
+}
+
+model Payment {
+  id          String   @id @default(cuid())
+  orderId     String
+  order       Order    @relation(fields: [orderId], references: [id])
+  provider    String   @default("mercadopago")
+  externalId  String?  @unique
+  status      String
+  method      String?
+  amountCents Int
+  preferenceId String?
+  checkoutUrl  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model WebhookEvent {
+  id         String   @id @default(cuid())
+  provider   String
+  externalId String
+  receivedAt DateTime @default(now())
+  @@unique([provider, externalId])
+}
+
+model Banner {
+  id       String  @id @default(cuid())
+  title    String
+  subtitle String?
+  imageUrl String
+  href     String
+  position Int     @default(0)
+  active   Boolean @default(true)
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String
+  createdAt DateTime @default(now())
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+
+/// Imagens enviadas pelo painel (guardadas no próprio banco; servidas por /api/media/[id]).
+model Media {
+  id        String   @id @default(cuid())
+  mime      String
+  size      Int
+  data      Bytes
+  /// true = só o painel pode abrir (ex.: atestados)
+  private   Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+/// Configurações editáveis no painel (contatos, políticas, alerta de estoque...).
+model Setting {
+  key   String @id
+  value String
+}
+
+// ---------------- Funcionários (confecção) ----------------
+
+enum AbsenceType {
+  UNJUSTIFIED
+  JUSTIFIED
+  MEDICAL
+}
+
+enum EmployeePaymentType {
+  PAYMENT
+  ADVANCE
+  BONUS
+  DEDUCTION
+}
+
+model Employee {
+  id          String            @id @default(cuid())
+  name        String
+  role        String
+  cpf         String?
+  phone       String?
+  /// início do trabalho na confecção
+  hireDate    DateTime
+  /// valor da diária (pago por dia trabalhado)
+  dailyRateCents Int
+  active      Boolean           @default(true)
+  notes       String?
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  absences    Absence[]
+  payments    EmployeePayment[]
+  production  ProductionEntry[]
+  timeEntries TimeEntry[]
+}
+
+/// Falta (justificada ou não) ou atestado. startDate = meia-noite local; days = dias corridos.
+model Absence {
+  id           String      @id @default(cuid())
+  employeeId   String
+  employee     Employee    @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  startDate    DateTime
+  days         Int         @default(1)
+  type         AbsenceType
+  reason       String?
+  attachmentId String?
+  createdAt    DateTime    @default(now())
+
+  @@index([employeeId, startDate])
+}
+
+/// PAYMENT e ADVANCE = dinheiro entregue; BONUS soma ao devido; DEDUCTION desconta do devido.
+model EmployeePayment {
+  id          String              @id @default(cuid())
+  employeeId  String
+  employee    Employee            @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  date        DateTime
+  month       String
+  type        EmployeePaymentType
+  amountCents Int
+  note        String?
+  createdAt   DateTime            @default(now())
+
+  @@index([employeeId, month])
+}
+
+model ProductionEntry {
+  id         String   @id @default(cuid())
+  employeeId String
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  date       DateTime
+  quantity   Int
+  item       String
+  note       String?
+  createdAt  DateTime @default(now())
+
+  @@index([employeeId, date])
+  @@index([date])
+}
+
+model TimeEntry {
+  id         String    @id @default(cuid())
+  employeeId String
+  employee   Employee  @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  clockIn    DateTime
+  clockOut   DateTime?
+  note       String?
+
+  @@index([employeeId, clockIn])
+}
