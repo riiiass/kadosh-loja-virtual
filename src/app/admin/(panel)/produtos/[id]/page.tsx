@@ -30,7 +30,7 @@ export default async function EditProduct({ params }: Props) {
       </PageHeader>
 
       <Card title="Dados do produto"><ProductForm product={product} categories={categories} /></Card>
-      <Card title="Fotos"><ImageManager productId={product.id} images={product.images.map((i) => ({ id: i.id, url: i.url }))} /></Card>
+      <Card title="Fotos"><ImageManager productId={product.id} images={product.images.map((i) => ({ id: i.id, url: i.url, color: i.color }))} colors={[...new Set(product.variants.map((v) => v.color))]} /></Card>
 
       <Card title="Variações (cor × tamanho) e estoque">
         <Table>

@@ -113,3 +113,48 @@
 - CI: Postgres descartável + `prisma migrate deploy` para rodar o teste de integração
 - Banco de produção conferido: migrations e seed já aplicados
 - Novo `docs/LANCAMENTO.md`: passo a passo (Windows) dos itens que dependem da dona
+
+## 0.16.0 — Fase 2: fotos fora do banco
+- Dependência: `@netlify/blobs` (armazenamento de arquivos do próprio Netlify, sem conta nova)
+- `src/lib/storage.ts`: no Netlify, fotos vão para o Blobs (`kadosh-media`) e atestados para uma store separada (`kadosh-private`); fora do Netlify continuam no banco. Arquivos antigos no banco seguem funcionando
+- Migration `media_storage`: `Media.storageKey` (nova) e `Media.data` opcional. Não apaga dados
+- `/api/media/[id]`: fotos públicas com cache de CDN do Netlify (1 ano, imutável); atestados continuam só para a admin, sem cache
+- Loja usa `next/image` (AVIF/WebP, tamanhos responsivos) em cards, galeria, carrinho, mini-carrinho, busca e hero
+- Teste de integração do armazenamento com o servidor local do Netlify Blobs
+
+## 0.17.0 — Fase 2: banners administráveis
+- Banner ganhou `placement` (HERO ou COLLECTION), `buttonLabel`, `mediaId` e `createdAt` (migration `banners`, só acrescenta)
+- Painel: nova tela **Banners** (criar, editar, trocar imagem, ativar/desativar, ordem, excluir)
+- Home: o hero e a faixa "Explore as coleções" usam os banners ativos; sem banner, mantêm o visual padrão
+- Links validados (`modules/banners/validation.ts`): só endereços da loja ou https (bloqueia `javascript:` e similares)
+
+## 0.18.0 — Arara, desenhos e página de produto (inspirada nas referências da Bre)
+- Home: seção "Na arara" — peças penduradas em cabides desenhados num varão, com rolagem, setas, balanço ao passar o mouse e etiquetas reais (Novo ≤ 30 dias, Últimas unidades, Esgotado). Nada de desconto ou avaliação inventados
+- `ShirtArt`: camiseta desenhada (SVG) na cor da variação com o peixe dourado; aparece quando o produto ainda não tem foto (card, galeria, arara e detalhe)
+- Página de produto: miniaturas na lateral, zoom em tela cheia (Esc fecha), selos, link "Guia de medidas" que abre a aba de medidas, item "Trocas e devoluções" na faixa de confiança, abas (Descrição, Tecido e cuidados, Medidas, Entrega e trocas) com imagem de detalhe (2ª foto ou desenho) e "Você também pode gostar" (mesma categoria)
+- Mais cores no mapa `lib/colors.ts` (off-white, vinho, cinza, azul, verde, rosa, nude etc.)
+- Teste de integração tira da loja o produto de teste ao terminar
+
+## 0.19.0 — Fase 2: Minha conta (e-mail e senha)
+- Loja: `/conta/cadastro`, `/conta/entrar`, `/conta/esqueci-senha`, `/conta/nova-senha`, e área logada com **Meus pedidos**, **Endereços** (principal, editar, excluir; CEP preenche o endereço) e **Meus dados** (nome, telefone, CPF, trocar senha, excluir conta)
+- Checkout: logada, nome/e-mail/CPF/telefone e endereço principal vêm preenchidos; opção "Salvar este endereço na minha conta"; o pedido fica ligado à conta (definido no servidor)
+- Sessão com escopo (`lib/session.ts`): token de cliente não abre o painel e vice-versa; tokens de admin antigos continuam válidos
+- Segurança: limite de tentativas no login/cadastro/recuperação; link de nova senha guardado só como hash, 1 h, uso único; trocar senha derruba outras sessões; redirecionamento pós-login só para páginas internas
+- E-mails: boas-vindas e "Crie uma nova senha" (precisam do Resend configurado)
+- Cabeçalho e rodapé: link "Minha conta" (o "Acompanhar pedido" continua)
+- Migration `minha_conta` (só acrescenta: tabelas `Address` e `PasswordReset`, coluna `User.passwordChangedAt`)
+- Testes: `tests/unit/account.test.ts` e `tests/integration/account.test.ts`
+
+## 0.20.0 — Catálogo das 18 estampas + foto por cor
+- `catalogo/`: 53 fotos das camisetas (preta, azul e nude), recortadas dos prints do PDF e nomeadas `<estampa>-<cor>.webp`; `catalogo.json` com nomes, descrições (só o que está na estampa) e preços R$ 59,99 / atacado R$ 49,99; `LEIA-ME.md` com a tabela
+- `npm run catalogo:importar` (`scripts/importar-catalogo.ts`): cria produtos, variações e fotos; não duplica (pula slug existente) e para se categoria/tamanhos não estiverem definidos
+- Foto por cor: `ProductImage.color` (migration `foto_por_cor`, só acrescenta). Na página do produto, escolher a cor troca a galeria (`ProductShowcase`, `modules/products/images.ts`); no painel, cada foto tem "Cor da foto"
+- Aba de detalhe mostra um close da estampa (foto principal ampliada)
+- Cores: "Azul" agora é o azul-marinho das peças e "Nude" foi ajustado ao tom das fotos
+- Página 9 do PDF: a foto nude é de outra estampa; não foi usada (ver `catalogo/LEIA-ME.md`)
+- Decisões da Bre: categoria nova **Unissex** (criada pelo importador; link no menu, na busca e em Coleções), tamanhos P/M/G/GG, estoque inicial 1000 por variação (camisetas lisas prontas, estampa feita sob encomenda), publicadas; "Jesus, Meu Melhor Amigo" só em preta e azul
+
+## 0.20.1 — Foto oficial no lugar do desenho
+- Pedido da Bre: o desenho da camiseta (`ShirtArt`, removido) foi trocado por **fotos oficiais da KADOSH** (`public/img/camiseta-oficial-{preta,azul,nude}.webp`, estampa "Jesus é a Luz do Mundo") onde o produto ainda não tem foto: card, galeria, arara e close de detalhe
+- A foto escolhida segue a cor da variação (azul → azul; cores claras → nude; escuras → preta) e sempre leva a etiqueta **"Foto ilustrativa"**, porque a estampa não é a do produto
+- `next.config.mjs`: `next/image` também aceita `/img/**`

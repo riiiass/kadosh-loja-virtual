@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -6,7 +7,7 @@ import { Search, X } from "lucide-react";
 import { formatBRL } from "@/lib/utils";
 
 type Result = { name: string; slug: string; priceCents: number; imageUrl: string | null };
-const quick = [["Masculino", "/produtos?categoria=masculino"], ["Feminino", "/produtos?categoria=feminino"], ["Lançamentos", "/produtos?ordem=recentes"], ["Mais vendidos", "/produtos?ordem=vendidos"]];
+const quick = [["Masculino", "/produtos?categoria=masculino"], ["Feminino", "/produtos?categoria=feminino"], ["Unissex", "/produtos?categoria=unissex"], ["Lançamentos", "/produtos?ordem=recentes"], ["Mais vendidos", "/produtos?ordem=vendidos"]];
 
 export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [q, setQ] = useState("");
@@ -66,7 +67,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
                     {results.map((r) => (
                       <li key={r.slug}>
                         <Link href={`/produto/${r.slug}`} onClick={onClose} className="group flex items-center gap-4 bg-white p-3 transition hover:shadow-md">
-                          <span className="h-16 w-16 shrink-0 overflow-hidden bg-bone">{r.imageUrl && <img src={r.imageUrl} alt="" className="h-full w-full object-cover" />}</span>
+                          <span className="relative h-16 w-16 shrink-0 overflow-hidden bg-bone">{r.imageUrl && <Image src={r.imageUrl} alt="" fill sizes="64px" className="object-cover" />}</span>
                           <span><span className="block text-sm group-hover:underline">{r.name}</span><span className="text-sm font-semibold">{formatBRL(r.priceCents)}</span></span>
                         </Link>
                       </li>

@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -99,8 +100,8 @@ export function CartContents() {
                   {lines.map((l) => (
                     <motion.li key={l.variantId} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, x: -30 }}
                       className="flex gap-4 border-b border-ink/5 p-4 last:border-0">
-                      <Link href={`/produto/${l.slug}`} className="h-24 w-24 shrink-0 bg-bone">
-                        {l.imageUrl && <img src={l.imageUrl} alt={l.name} className="h-full w-full object-cover" />}
+                      <Link href={`/produto/${l.slug}`} className="relative h-24 w-24 shrink-0 bg-bone">
+                        {l.imageUrl && <Image src={l.imageUrl} alt={l.name} fill sizes="96px" className="object-cover" />}
                       </Link>
                       <div className="flex flex-1 flex-col justify-between">
                         <div className="flex justify-between gap-3">

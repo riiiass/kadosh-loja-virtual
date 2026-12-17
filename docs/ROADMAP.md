@@ -23,9 +23,9 @@ Ao terminar cada item: `npm run typecheck`, `npm test`, `npm run build` passando
 - [ ] **Cadastro real:** produtos, variações, medidas de embalagem e **fotos reais**. Apagar o produto DEMO. **[Bre]** fotos.
 
 ## Fase 2 — Nível de marca grande
-- [ ] **Fotos fora do banco:** migrar `Media`/uploads para armazenamento de objetos (ex.: Neon Storage, Cloudinary ou Netlify Blobs) com URL de CDN; manter atestados privados. Usar `next/image` com tamanhos responsivos.
-- [ ] **Banners administráveis** (modelo `Banner` já existe): CRUD no painel com upload, título, texto, link, ordem, ativo; hero e blocos de coleção da home passam a usar.
-- [ ] **Minha conta (cliente):** cadastro/login (e-mail + senha ou link mágico), histórico de pedidos, endereços salvos, carrinho associado à conta. O link "Acompanhar pedido" continua funcionando para quem não tem conta.
+- [x] **Fotos fora do banco:** migrar `Media`/uploads para armazenamento de objetos (ex.: Neon Storage, Cloudinary ou Netlify Blobs) com URL de CDN; manter atestados privados. Usar `next/image` com tamanhos responsivos. _Netlify Blobs (0.16.0): `src/lib/storage.ts`; atestados numa store privada; cache de CDN; `next/image` na loja._
+- [x] **Banners administráveis** (modelo `Banner` já existe): CRUD no painel com upload, título, texto, link, ordem, ativo; hero e blocos de coleção da home passam a usar. _0.17.0: /admin/banners; sem banner ativo a home mantém a arte padrão._
+- [x] **Minha conta (cliente):** cadastro/login (e-mail + senha ou link mágico), histórico de pedidos, endereços salvos, carrinho associado à conta. O link "Acompanhar pedido" continua funcionando para quem não tem conta. _0.19.0: e-mail + senha (escolha da Bre), pedidos, endereços, dados, troca/recuperação de senha, excluir conta; checkout preenchido. Ficou de fora: carrinho sincronizado entre aparelhos (o carrinho segue no navegador) e lista de clientes no painel._
 - [ ] **Cupons:** modelo, regras (percentual/valor, mínimo, validade, limite de uso, primeira compra), aplicação no carrinho e checkout **recalculada no servidor** junto com o atacado; gestão no painel.
 - [ ] **Frete grátis acima de X** e **desconto no Pix** (configuráveis no painel), com barra de progresso no carrinho e mini-carrinho.
 - [ ] **Etiqueta pelo painel:** emitir etiqueta SuperFrete a partir do pedido pago, salvar rastreio automaticamente e enviar e-mail. Consultar a API oficial (developers.superfrete.com).
@@ -34,7 +34,7 @@ Ao terminar cada item: `npm run typecheck`, `npm test`, `npm run build` passando
 - [ ] **Carrinho abandonado:** salvar e-mail no checkout e enviar lembrete (com consentimento) após X horas.
 - [ ] **SEO e redes:** `sitemap.xml`, `robots.txt`, metadados e imagem Open Graph por produto, dados estruturados `Product`, feed para Google Merchant e catálogo do Instagram.
 - [ ] **Métricas:** GA4 e Meta Pixel **só após consentimento** (banner de cookies LGPD), eventos de e-commerce (view_item, add_to_cart, begin_checkout, purchase).
-- [ ] **Página de produto:** guia de medidas visual e "qual meu tamanho".
+- [ ] **Página de produto:** guia de medidas visual e "qual meu tamanho". _0.18.0: galeria com zoom, abas, "Guia de medidas" (texto do produto), relacionados e desenho da peça sem foto; falta a tabela visual e o "qual meu tamanho"._
 
 ## Fase 3 — Para durar (operação da confecção)
 - [ ] **Backup diário** do banco (o Neon gratuito guarda poucas horas): exportação agendada para armazenamento externo + instrução de restauração.

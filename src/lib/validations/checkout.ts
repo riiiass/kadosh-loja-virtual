@@ -24,6 +24,8 @@ export const checkoutSchema = z.object({
     number: z.string().trim().min(1, "Informe o número.").max(10),
     complement: z.string().trim().max(60).optional(),
   }),
+  /** só para quem está logada: guarda o endereço em Minha conta */
+  saveAddress: z.boolean().optional(),
 });
 export type CheckoutInput = z.infer<typeof checkoutSchema>;
 

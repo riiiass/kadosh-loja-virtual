@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -54,7 +55,7 @@ export function MiniCart() {
                       <ul className="space-y-3">
                         {view.lines.filter((l) => l.productId === p.productId).map((l) => (
                           <li key={l.variantId} className="flex gap-3 bg-white p-3">
-                            <Link href={`/produto/${l.slug}`} onClick={closeDrawer} className="h-20 w-20 shrink-0 bg-bone">{l.imageUrl && <img src={l.imageUrl} alt={l.name} className="h-full w-full object-cover" />}</Link>
+                            <Link href={`/produto/${l.slug}`} onClick={closeDrawer} className="relative h-20 w-20 shrink-0 bg-bone">{l.imageUrl && <Image src={l.imageUrl} alt={l.name} fill sizes="80px" className="object-cover" />}</Link>
                             <div className="flex flex-1 flex-col justify-between text-sm">
                               <div className="flex justify-between gap-2">
                                 <div>

@@ -48,7 +48,11 @@ Copie o resultado para `AUTH_SECRET` no `.env` (e use o mesmo no Netlify).
 
 ## 2. Publicar no Netlify
 
-O banco de produção **já está pronto**: as 5 migrations estão aplicadas e o administrador e as categorias existem (conferido em 17/12/2026). Não precisa rodar migration agora.
+O administrador e as categorias já existem no banco de produção. Antes do primeiro deploy, aplique as migrations novas (fotos, banners, Minha conta e foto por cor — só acrescentam tabelas e colunas, não apagam nada). No PowerShell, com o `.env` apontando para o Neon:
+```
+npx prisma migrate deploy
+```
+Deve terminar com `All migrations have been successfully applied.`
 
 1. Entre em https://app.netlify.com e faça login **com o GitHub**.
 2. **Add new project → Import an existing project → GitHub**. Autorize o Netlify e escolha o repositório **riiiass/kadosh-loja-virtual**.
@@ -148,7 +152,8 @@ Só depois que a compra de teste do passo 3 der certo:
 
 ## 8. Cadastro real
 
-1. Painel → **Produtos → Novo produto**: nome, descrição, preços varejo/atacado, mínimo do atacado, **peso e medidas da peça embalada** (usados no frete; os valores padrão são provisórios), variações (cor × tamanho) com estoque e **fotos reais**.
+0. **As 18 camisetas do PDF já estão prontas para importar** (`catalogo/`). Depois de responder à Claude a categoria, os tamanhos e o estoque, e com as migrations aplicadas (seção 2), rode no PowerShell: `npm run catalogo:importar`. Detalhes em `catalogo/LEIA-ME.md`.
+1. Para peças novas, painel → **Produtos → Novo produto**: nome, descrição, preços varejo/atacado, mínimo do atacado, **peso e medidas da peça embalada** (usados no frete; os valores padrão são provisórios), variações (cor × tamanho) com estoque e **fotos reais**.
 2. Apague o produto **"Camiseta Kadosh Minimal (DEMO)"** (Produtos → abrir → arquivar/excluir).
 3. Os 3 pedidos de teste antigos podem ficar: estão cancelados ou pendentes e não afetam o estoque depois que a reserva vence.
 

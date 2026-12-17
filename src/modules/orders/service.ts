@@ -12,7 +12,8 @@ export const RESERVATION_MINUTES = 30;
  * Cria o pedido (aguardando pagamento) e reserva o estoque na mesma transação.
  * Preços, estoque e frete são recalculados aqui; nada vindo do navegador é confiável.
  */
-export async function createOrder(input: CheckoutInput) {
+/** userId vem da sessão no servidor (nunca do navegador). */
+export async function createOrder(input: CheckoutInput, opts: { userId?: string } = {}) {
   const view = await priceCartFromDb({ items: input.items });
   if (view.lines.length === 0) throw new OrderError("EMPTY", "Seu carrinho está vazio ou os itens ficaram indisponíveis.");
   if (view.removed.length || view.adjusted.length) throw new OrderError("STOCK", "Alguns itens não têm estoque suficiente. Revise o carrinho.");
@@ -36,6 +37,7 @@ export async function createOrder(input: CheckoutInput) {
     const order = await tx.order.create({
       data: {
         status: "PENDING_PAYMENT",
+        userId: opts.userId ?? null,
         subtotalCents: view.subtotalCents,
         discountCents: 0,
         shippingCents: shipping.priceCents,

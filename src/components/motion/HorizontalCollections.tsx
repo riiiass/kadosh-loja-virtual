@@ -1,20 +1,36 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { FISH_BODY, FISH_TAIL, FISH_VIEWBOX } from "@/components/ui/FishMark";
+import type { StoreBanner } from "@/modules/banners/queries";
 
-const cards = [
+type CardData = { n: string; title: string; sub: string; href: string; imageUrl?: string };
+
+const DEFAULT_CARDS: CardData[] = [
   { n: "01", title: "Masculino", sub: "Coleção", href: "/produtos?categoria=masculino" },
   { n: "02", title: "Feminino", sub: "Coleção", href: "/produtos?categoria=feminino" },
   { n: "03", title: "Lançamentos", sub: "Novidades", href: "/produtos?ordem=recentes" },
   { n: "04", title: "Mais vendidos", sub: "Favoritos", href: "/produtos?ordem=vendidos" },
 ];
 
-function Card({ c }: { c: (typeof cards)[number] }) {
+/** Blocos do painel (/admin/banners, "Bloco de coleção"); sem nenhum ativo, usa os 4 padrão. */
+function toCards(banners?: StoreBanner[]): CardData[] {
+  if (!banners?.length) return DEFAULT_CARDS;
+  return banners.map((b, i) => ({ n: String(i + 1).padStart(2, "0"), title: b.title, sub: b.buttonLabel || "Coleção", href: b.href, imageUrl: b.imageUrl }));
+}
+
+function Card({ c }: { c: CardData }) {
   return (
     <Link href={c.href} className="group relative flex h-[58vh] w-[78vw] shrink-0 flex-col justify-between overflow-hidden border border-gold/25 bg-[#0d0c0a] p-8 text-bone transition-colors duration-500 hover:border-gold md:w-[40vw] lg:w-[32vw]">
+      {c.imageUrl && (
+        <>
+          <Image src={c.imageUrl} alt="" fill sizes="(max-width: 768px) 78vw, (max-width: 1024px) 40vw, 32vw" className="object-cover opacity-60 transition duration-700 group-hover:scale-105 group-hover:opacity-75" />
+          <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" aria-hidden />
+        </>
+      )}
       <svg viewBox={FISH_VIEWBOX} className="absolute -bottom-6 -right-10 w-[110%] text-gold opacity-[.07] transition duration-700 group-hover:scale-110 group-hover:opacity-[.14]" fill="currentColor" aria-hidden>
         <path d={FISH_BODY} /><path d={FISH_TAIL} />
       </svg>
@@ -27,7 +43,7 @@ function Card({ c }: { c: (typeof cards)[number] }) {
   );
 }
 
-function Animated() {
+function Animated({ cards }: { cards: CardData[] }) {
   const ref = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [dist, setDist] = useState(0);
@@ -58,9 +74,10 @@ function Animated() {
   );
 }
 
-export function HorizontalCollections() {
+export function HorizontalCollections({ banners }: { banners?: StoreBanner[] }) {
   const reduce = useReducedMotion();
-  if (!reduce) return <Animated />;
+  const cards = toCards(banners);
+  if (!reduce) return <Animated cards={cards} />;
   return (
     <section id="colecoes" className="bg-ink py-16">
       <h2 className="mb-8 px-4 font-serif text-4xl text-bone">Explore <span className="text-gold">as coleções</span></h2>

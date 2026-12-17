@@ -134,3 +134,30 @@ export function contactEmail(m: { name: string; email: string; subject: string; 
     }),
   };
 }
+
+/** Link de nova senha (Minha conta). O link vale 1 hora e uma única vez. */
+export function passwordResetEmail(u: { name: string }, resetUrl: string, siteUrl: string): Email {
+  return {
+    subject: "Crie uma nova senha — KADOSH",
+    html: layout({
+      siteUrl, preheader: "O link vale por 1 hora.", title: "Nova senha",
+      body: `<p style="margin:0 0 12px">Olá, ${firstName(u.name)}!</p>
+<p style="margin:0">Recebemos um pedido para trocar a senha da sua conta. Clique no botão abaixo para criar uma nova. O link vale por <strong>1 hora</strong> e só pode ser usado uma vez.</p>
+${button(resetUrl, "Criar nova senha")}
+<p style="margin:0;font-size:13px;color:${C.muted}">Se não foi você, é só ignorar este e-mail: sua senha continua a mesma.</p>`,
+    }),
+  };
+}
+
+/** Boas-vindas ao criar a conta. */
+export function welcomeEmail(u: { name: string }, siteUrl: string): Email {
+  return {
+    subject: "Sua conta KADOSH está pronta",
+    html: layout({
+      siteUrl, preheader: "Acompanhe pedidos e salve seus endereços.", title: "Bem-vinda à KADOSH",
+      body: `<p style="margin:0 0 12px">Olá, ${firstName(u.name)}!</p>
+<p style="margin:0">Sua conta foi criada. Nela você acompanha seus pedidos e guarda seus endereços para comprar mais rápido.</p>
+${button(`${siteUrl}/conta`, "Ir para Minha conta")}`,
+    }),
+  };
+}

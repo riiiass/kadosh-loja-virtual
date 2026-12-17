@@ -1,10 +1,12 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Plus, X } from "lucide-react";
 import { formatBRL } from "@/lib/utils";
 import { colorHex, sortSizes } from "@/lib/colors";
 import { useCart } from "@/components/cart/CartProvider";
+import { OfficialShirt } from "@/components/ui/OfficialShirt";
 
 type V = { id: string; color: string; size: string; available: number };
 type Props = {
@@ -31,11 +33,11 @@ export function ProductCard({ slug, name, retailPriceCents, wholesalePriceCents,
         <Link href={`/produto/${slug}`} className="block h-full" aria-label={name}>
           {imageUrl ? (
             <>
-              <img src={imageUrl} alt={name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-              {secondImageUrl && <img src={secondImageUrl} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-0 transition duration-500 group-hover:opacity-100" />}
+              <Image src={imageUrl} alt={name} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="object-cover transition duration-700 group-hover:scale-105" />
+              {secondImageUrl && <Image src={secondImageUrl} alt="" fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="object-cover opacity-0 transition duration-500 group-hover:opacity-100" />}
             </>
           ) : (
-            <span className="flex h-full items-center justify-center text-xs uppercase tracking-widest text-bronze">Foto em breve</span>
+            <OfficialShirt color={color ?? "Preto"} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="transition duration-700 group-hover:scale-105" />
           )}
         </Link>
         {soldOut && <span className="absolute left-2 top-2 bg-ink px-2 py-1 text-[10px] uppercase tracking-wider text-bone">Esgotado</span>}

@@ -45,6 +45,8 @@ describe.skipIf(!url)("fluxo de pedido (banco de teste)", async () => {
   });
 
   afterAll(async () => {
+    // pedidos de teste apontam para o produto: em vez de apagar, tira da loja
+    await prisma.product.update({ where: { id: productId }, data: { published: false, archived: true } });
     await prisma.$disconnect();
   });
 

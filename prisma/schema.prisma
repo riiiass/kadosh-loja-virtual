@@ -45,7 +45,44 @@ model User {
   cpf          String?
   role         Role     @default(CUSTOMER)
   orders       Order[]
+  addresses    Address[]
+  passwordResets PasswordReset[]
+  /// sessões de cliente emitidas antes disso deixam de valer (troca/recuperação de senha)
+  passwordChangedAt DateTime?
   createdAt    DateTime @default(now())
+}
+
+/// Endereços salvos do cliente (Minha conta). O pedido continua guardando sua própria cópia do endereço.
+model Address {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  label      String?
+  recipient  String
+  zip        String
+  state      String
+  city       String
+  district   String
+  street     String
+  number     String
+  complement String?
+  isDefault  Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  @@index([userId])
+}
+
+/// Recuperação de senha: só o hash SHA-256 do token fica no banco; vale 1 hora e uma única vez.
+model PasswordReset {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
 }
 
 model Category {
@@ -87,6 +124,8 @@ model ProductImage {
   product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
   url       String
   position  Int     @default(0)
+  /// cor da variação que a foto mostra (ex.: "Nude"); vazio = vale para todas as cores
+  color     String?
 }
 
 model ProductVariant {
@@ -118,7 +157,7 @@ model Order {
   id            String      @id @default(cuid())
   number        Int         @unique @default(autoincrement())
   userId        String?
-  user          User?       @relation(fields: [userId], references: [id])
+  user          User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
   status        OrderStatus @default(PENDING_PAYMENT)
   subtotalCents Int
   discountCents Int         @default(0)
@@ -178,14 +217,25 @@ model WebhookEvent {
   @@unique([provider, externalId])
 }
 
+enum BannerPlacement {
+  HERO
+  COLLECTION
+}
+
+/// Banners da home, editados no painel (/admin/banners).
 model Banner {
-  id       String  @id @default(cuid())
-  title    String
-  subtitle String?
-  imageUrl String
-  href     String
-  position Int     @default(0)
-  active   Boolean @default(true)
+  id          String          @id @default(cuid())
+  placement   BannerPlacement @default(HERO)
+  title       String
+  subtitle    String?
+  /// texto do botão (hero) ou rótulo pequeno acima do título (coleção)
+  buttonLabel String?
+  imageUrl    String
+  mediaId     String?
+  href        String
+  position    Int             @default(0)
+  active      Boolean         @default(true)
+  createdAt   DateTime        @default(now())
 }
 
 model ContactMessage {
@@ -208,7 +258,10 @@ model Media {
   id        String   @id @default(cuid())
   mime      String
   size      Int
-  data      Bytes
+  /// bytes no banco: só fora do Netlify ou em arquivos antigos (ver src/lib/storage.ts)
+  data       Bytes?
+  /// chave no Netlify Blobs; quando preenchida, os bytes ficam fora do banco
+  storageKey String?
   /// true = só o painel pode abrir (ex.: atestados)
   private   Boolean  @default(false)
   createdAt DateTime @default(now())
