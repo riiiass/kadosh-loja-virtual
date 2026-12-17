@@ -144,3 +144,11 @@
 - Cabeçalho e rodapé: link "Minha conta" (o "Acompanhar pedido" continua)
 - Migration `minha_conta` (só acrescenta: tabelas `Address` e `PasswordReset`, coluna `User.passwordChangedAt`)
 - Testes: `tests/unit/account.test.ts` e `tests/integration/account.test.ts`
+
+## 0.20.0 — Catálogo das 18 estampas + foto por cor
+- `catalogo/`: 53 fotos das camisetas (preta, azul e nude), recortadas dos prints do PDF e nomeadas `<estampa>-<cor>.webp`; `catalogo.json` com nomes, descrições (só o que está na estampa) e preços R$ 59,99 / atacado R$ 49,99; `LEIA-ME.md` com a tabela
+- `npm run catalogo:importar` (`scripts/importar-catalogo.ts`): cria produtos, variações e fotos; não duplica (pula slug existente) e para se categoria/tamanhos não estiverem definidos
+- Foto por cor: `ProductImage.color` (migration `foto_por_cor`, só acrescenta). Na página do produto, escolher a cor troca a galeria (`ProductShowcase`, `modules/products/images.ts`); no painel, cada foto tem "Cor da foto"
+- Aba de detalhe mostra um close da estampa (foto principal ampliada)
+- Cores: "Azul" agora é o azul-marinho das peças e "Nude" foi ajustado ao tom das fotos
+- Página 9 do PDF: a foto nude é de outra estampa; não foi usada (ver `catalogo/LEIA-ME.md`)

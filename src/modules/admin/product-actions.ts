@@ -115,6 +115,21 @@ export async function removeImage(_: ActionState, f: FormData): Promise<ActionSt
   return done("Foto removida.");
 }
 
+/** Diz de qual cor é a foto (a página do produto mostra a foto da cor escolhida). Vazio = todas as cores. */
+export async function setImageColor(_: ActionState, f: FormData): Promise<ActionState> {
+  await requireAdmin();
+  const img = await prisma.productImage.findUnique({ where: { id: str(f, "imageId") } });
+  if (!img) return fail("Imagem não encontrada.");
+  const color = str(f, "color");
+  if (color) {
+    const exists = await prisma.productVariant.findFirst({ where: { productId: img.productId, color } });
+    if (!exists) return fail("Essa cor não existe nas variações do produto.");
+  }
+  await prisma.productImage.update({ where: { id: img.id }, data: { color: color || null } });
+  refresh();
+  return done("Cor da foto salva.");
+}
+
 export async function makeCover(_: ActionState, f: FormData): Promise<ActionState> {
   await requireAdmin();
   const img = await prisma.productImage.findUnique({ where: { id: str(f, "imageId") } });

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ProductGallery } from "@/components/products/ProductGallery";
-import { ProductPurchase } from "@/components/products/ProductPurchase";
+import { ProductShowcase } from "@/components/products/ProductShowcase";
 import { ProductTabs, shippingTabBody } from "@/components/products/ProductTabs";
 import { ProductCard } from "@/components/products/ProductCard";
 import { getProductBySlug, getRelatedProducts } from "@/modules/products/queries";
@@ -38,9 +37,10 @@ export default async function ProductPage({ params }: Props) {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 lg:px-8">
       <p className="mb-6 text-xs text-bronze">{product.category.name}</p>
-      <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,560px)_1fr] lg:gap-16">
-        <div className="lg:sticky lg:top-28"><ProductGallery images={product.images} name={product.name} fallbackColor={mainColor} /></div>
-        <div>
+      <ProductShowcase
+        name={product.name}
+        images={product.images.map((i) => ({ url: i.url, color: i.color }))}
+        header={<>
           {badges.length > 0 && (
             <ul className="mb-3 flex gap-2" aria-label="Selos">
               {badges.map((b) => (
@@ -49,17 +49,17 @@ export default async function ProductPage({ params }: Props) {
             </ul>
           )}
           <h1 className="mb-4 font-serif text-4xl">{product.name}</h1>
-          <ProductPurchase
-            productId={product.id}
-            retailPriceCents={product.retailPriceCents} wholesalePriceCents={product.wholesalePriceCents}
-            wholesaleMinQty={product.wholesaleMinQty}
-            variants={product.variants.map((v) => ({ id: v.id, color: v.color, size: v.size, available: Math.max(0, v.stock - v.reserved) }))}
-            hasSizeGuide={!!product.sizeGuide}
-          />
-        </div>
-      </div>
+        </>}
+        purchase={{
+          productId: product.id,
+          retailPriceCents: product.retailPriceCents, wholesalePriceCents: product.wholesalePriceCents,
+          wholesaleMinQty: product.wholesaleMinQty,
+          variants: product.variants.map((v) => ({ id: v.id, color: v.color, size: v.size, available: Math.max(0, v.stock - v.reserved) })),
+          hasSizeGuide: !!product.sizeGuide,
+        }}
+      />
 
-      <ProductTabs tabs={tabs} detailImage={product.images[1]?.url} fallbackColor={mainColor} />
+      <ProductTabs tabs={tabs} detailImage={product.images[0]?.url} fallbackColor={mainColor} />
 
       {related.length > 0 && (
         <section className="mt-20" aria-labelledby="relacionados">

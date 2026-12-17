@@ -3,9 +3,9 @@ import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Upload } from "lucide-react";
 import { ActionForm } from "./ActionForm";
-import { makeCover, removeImage } from "@/modules/admin/product-actions";
+import { makeCover, removeImage, setImageColor } from "@/modules/admin/product-actions";
 
-type Img = { id: string; url: string };
+type Img = { id: string; url: string; color: string | null };
 
 /** Reduz a foto no navegador (máx. 1600 px, WebP) antes de enviar: mais rápido e economiza espaço. */
 async function prepare(file: File): Promise<File> {
@@ -21,7 +21,7 @@ async function prepare(file: File): Promise<File> {
   return file;
 }
 
-export function ImageManager({ productId, images }: { productId: string; images: Img[] }) {
+export function ImageManager({ productId, images, colors = [] }: { productId: string; images: Img[]; colors?: string[] }) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
@@ -48,6 +48,17 @@ export function ImageManager({ productId, images }: { productId: string; images:
         {images.map((img, i) => (
           <li key={img.id} className="border border-adm-line/10">
             <div className="relative aspect-square bg-adm-surface2"><img src={img.url} alt="" className="h-full w-full object-cover" />{i === 0 && <span className="absolute left-2 top-2 bg-ink px-2 py-0.5 text-[10px] uppercase tracking-wider text-gold">Capa</span>}</div>
+            {colors.length > 0 && (
+              <ActionForm action={setImageColor} submit="Salvar cor" variant="ghost" className="flex flex-wrap items-center gap-2 border-b border-adm-line/10 p-2">
+                <input type="hidden" name="imageId" value={img.id} />
+                <label className="flex-1 text-xs text-adm-muted">Cor da foto
+                  <select name="color" defaultValue={img.color ?? ""} className="mt-1 w-full rounded-lg border border-adm-line/10 bg-adm-surface2 px-2 py-1.5 text-sm text-adm-text">
+                    <option value="">Todas as cores</option>
+                    {colors.map((c) => <option key={c} value={c}>{c}</option>)}
+                  </select>
+                </label>
+              </ActionForm>
+            )}
             <div className="flex items-center justify-between gap-2 p-2">
               {i !== 0 ? <ActionForm action={makeCover} submit="Usar como capa" variant="ghost"><input type="hidden" name="imageId" value={img.id} /></ActionForm> : <span />}
               <ActionForm action={removeImage} submit="Remover" variant="danger" confirm="Remover esta foto?"><input type="hidden" name="imageId" value={img.id} /></ActionForm>

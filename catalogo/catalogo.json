@@ -1,0 +1,370 @@
+{
+  "_leia": "Catálogo das camisetas (PDF enviado pela Bre em 17/12/2026). Importar com: npm run catalogo:importar. Preços em centavos. Rodar de novo não duplica: produtos já existentes (mesmo slug) são pulados.",
+  "padrao": {
+    "precoVarejoCentavos": 5999,
+    "precoAtacadoCentavos": 4999,
+    "minimoAtacado": 10,
+    "categoria": "PENDENTE",
+    "tamanhos": [],
+    "estoqueInicial": 0,
+    "publicar": false
+  },
+  "produtos": [
+    {
+      "pagina": 1,
+      "slug": "camiseta-ele-veio-para-salvar",
+      "nome": "Camiseta Ele Veio Para Salvar",
+      "descricao": "Camiseta KADOSH com a estampa “Ele veio para salvar o seu povo dos seus pecados.” — Mateus 1:21\n\nDisponível nas cores preta, azul e nude.",
+      "fotos": [
+        {
+          "arquivo": "ele-veio-para-salvar-preta.webp",
+          "cor": "Preto"
+        },
+        {
+          "arquivo": "ele-veio-para-salvar-azul.webp",
+          "cor": "Azul"
+        },
+        {
+          "arquivo": "ele-veio-para-salvar-nude.webp",
+          "cor": "Nude"
+        }
+      ]
+    },
+    {
+      "pagina": 2,
+      "slug": "camiseta-base-de-tudo-e-o-amor",
+      "nome": "Camiseta Base de Tudo é o Amor",
+      "descricao": "Camiseta KADOSH com a estampa “Base de tudo é o Amor!”\n\nDisponível nas cores preta, azul e nude.",
+      "fotos": [
+        {
+          "arquivo": "base-de-tudo-e-o-amor-preta.webp",
+          "cor": "Preto"
+        },
+        {
+          "arquivo": "base-de-tudo-e-o-amor-azul.webp",
+          "cor": "Azul"
+        },
+        {
+          "arquivo": "base-de-tudo-e-o-amor-nude.webp",
+          "cor": "Nude"
+        }
+      ]
+    },
+    {
+      "pagina": 3,
+      "slug": "camiseta-nas-maos-do-oleiro",
+      "nome": "Camiseta Nas Mãos do Oleiro",
+      "descricao": "Camiseta KADOSH com a estampa “Eu ainda estou nas mãos do Oleiro.” — Jeremias 18:6\n\nDisponível nas cores preta, azul e nude.",
+      "fotos": [
+        {
+          "arquivo": "nas-maos-do-oleiro-preta.webp",
+          "cor": "Preto"
+        },
+        {
+          "arquivo": "nas-maos-do-oleiro-azul.webp",
+          "cor": "Azul"
+        },
+        {
+          "arquivo": "nas-maos-do-oleiro-nude.webp",
+          "cor": "Nude"
+        }
+      ]
+    },
+    {
+      "pagina": 4,
+      "slug": "camiseta-jesus-e-a-luz-do-mundo",
+      "nome": "Camiseta Jesus é a Luz do Mundo",
+      "descricao": "Camiseta KADOSH com a estampa “Jesus é a luz do mundo.”\n\nDisponível nas cores preta, azul e nude.",
+      "fotos": [
+        {
+          "arquivo": "jesus-e-a-luz-do-mundo-preta.webp",
+          "cor": "Preto"
+        },
+        {
+          "arquivo": "jesus-e-a-luz-do-mundo-azul.webp",
+          "cor": "Azul"
+        },
+        {
+          "arquivo": "jesus-e-a-luz-do-mundo-nude.webp",
+          "cor": "Nude"
+        }
+      ]
+    },
+    {
+      "pagina": 5,
+      "slug": "camiseta-jesus-nome-acima-de-todo-nome",
+      "nome": "Camiseta Jesus, Nome Acima de Todo Nome",
+      "descricao": "Camiseta KADOSH com a estampa “Jesus — nome acima de todo nome.” — Filipenses 2:9-11\n\nDisponível nas cores preta, azul e nude.",
+      "fotos": [
+        {
+          "arquivo": "jesus-nome-acima-de-todo-nome-preta.webp",
+          "cor": "Preto"
+        },
+        {
+          "arquivo": "jesus-nome-acima-de-todo-nome-azul.webp",
+          "cor": "Azul"
+        },
+        {
+          "arquivo": "jesus-nome-acima-de-todo-nome-nude.webp",
+          "cor": "Nude"
+        }
+      ]
+    },
+    {
+      "pagina": 6,
+      "slug": "camiseta-deus-e-bom-todo-o-tempo",
+      "nome": "Camiseta Deus é Bom Todo o Tempo",
+      "descricao": "Camiseta KADOSH com a estampa “Deus é bom todo o tempo.”\n\nDisponível nas cores preta, azul e nude.",
+      "fotos": [
+        {
+          "arquivo": "deus-e-bom-todo-o-tempo-preta.webp",
+          "cor": "Preto"
+        },
+        {
+          "arquivo": "deus-e-bom-todo-o-tempo-azul.webp",
+          "cor": "Azul"
+        },
+        {
+          "arquivo": "deus-e-bom-todo-o-tempo-nude.webp",
+          "cor": "Nude"
+        }
+      ]
+    },
+    {
+      "pagina": 7,
+      "slug": "camiseta-jesus-sempre-com-voce",
+      "nome": "Camiseta Jesus, Sempre com Você",
+      "descricao": "Camiseta KADOSH com a estampa “Jesus — Ele sempre estará com você.”\n\nDisponível nas cores preta, azul e nude.",
+      "fotos": [
+        {
+          "arquivo": "jesus-sempre-com-voce-preta.webp",
+          "cor": "Preto"
+        },
+        {
+          "arquivo": "jesus-sempre-com-voce-azul.webp",
+          "cor": "Azul"
+        },
+        {
+          "arquivo": "jesus-sempre-com-voce-nude.webp",
+          "cor": "Nude"
+        }
+      ]
+    },
+    {
+      "pagina": 8,
+      "slug": "camiseta-cristo-vive-em-mim",
+      "nome": "Camiseta Cristo Vive em Mim",
+      "descricao": "Camiseta KADOSH com a estampa “Cristo vive em mim.” — Gálatas 2:20\n\nDisponível nas cores preta, azul e nude.",
+      "fotos": [
+        {
+          "arquivo": "cristo-vive-em-mim-preta.webp",
+          "cor": "Preto"
+        },
+        {
+          "arquivo": "cristo-vive-em-mim-azul.webp",
+          "cor": "Azul"
+        },
+        {
+          "arquivo": "cristo-vive-em-mim-nude.webp",
+          "cor": "Nude"
+        }
+      ]
+    },
+    {
+      "pagina": 9,
+      "slug": "camiseta-jesus-meu-melhor-amigo",
+      "nome": "Camiseta Jesus, Meu Melhor Amigo",
+      "descricao": "Camiseta KADOSH com a estampa “Jesus, meu melhor amigo.”\n\nDisponível nas cores preta, azul e nude.",
+      "fotos": [
+        {
+          "arquivo": "jesus-meu-melhor-amigo-preta.webp",
+          "cor": "Preto"
+        },
+        {
+          "arquivo": "jesus-meu-melhor-amigo-azul.webp",
+          "cor": "Azul"
+        }
+      ]
+    },
+    {
+      "pagina": 10,
+      "slug": "camiseta-jesus-is-king",
+      "nome": "Camiseta Jesus Is King",
+      "descricao": "Camiseta KADOSH com a estampa “Jesus is King.”\n\nDisponível nas cores preta, azul e nude.",
+      "fotos": [
+        {
+          "arquivo": "jesus-is-king-preta.webp",
+          "cor": "Preto"
+        },
+        {
+          "arquivo": "jesus-is-king-azul.webp",
+          "cor": "Azul"
+        },
+        {
+          "arquivo": "jesus-is-king-nude.webp",
+          "cor": "Nude"
+        }
+      ]
+    },
+    {
+      "pagina": 11,
+      "slug": "camiseta-eu-entrego-eu-confio",
+      "nome": "Camiseta Eu Entrego, Eu Confio",
+      "descricao": "Camiseta KADOSH com a estampa “Eu entrego, eu confio, eu aceito, eu agradeço.”\n\nDisponível nas cores preta, azul e nude.",
+      "fotos": [
+        {
+          "arquivo": "eu-entrego-eu-confio-preta.webp",
+          "cor": "Preto"
+        },
+        {
+          "arquivo": "eu-entrego-eu-confio-azul.webp",
+          "cor": "Azul"
+        },
+        {
+          "arquivo": "eu-entrego-eu-confio-nude.webp",
+          "cor": "Nude"
+        }
+      ]
+    },
+    {
+      "pagina": 12,
+      "slug": "camiseta-eu-sou",
+      "nome": "Camiseta Eu Sou",
+      "descricao": "Camiseta KADOSH com a estampa “Eu sou forte, incrível, capaz, escolhida, amada, linda, vitoriosa”, com as referências bíblicas de cada palavra.\n\nDisponível nas cores preta, azul e nude.",
+      "fotos": [
+        {
+          "arquivo": "eu-sou-preta.webp",
+          "cor": "Preto"
+        },
+        {
+          "arquivo": "eu-sou-azul.webp",
+          "cor": "Azul"
+        },
+        {
+          "arquivo": "eu-sou-nude.webp",
+          "cor": "Nude"
+        }
+      ]
+    },
+    {
+      "pagina": 13,
+      "slug": "camiseta-jesus-arvore-de-natal",
+      "nome": "Camiseta Jesus, Árvore de Natal",
+      "descricao": "Camiseta KADOSH com a estampa Árvore de Natal dourada com estrela, o nome “Jesus” e a cruz.\n\nDisponível nas cores preta, azul e nude.",
+      "fotos": [
+        {
+          "arquivo": "jesus-arvore-de-natal-preta.webp",
+          "cor": "Preto"
+        },
+        {
+          "arquivo": "jesus-arvore-de-natal-azul.webp",
+          "cor": "Azul"
+        },
+        {
+          "arquivo": "jesus-arvore-de-natal-nude.webp",
+          "cor": "Nude"
+        }
+      ]
+    },
+    {
+      "pagina": 14,
+      "slug": "camiseta-jesus-e-a-cruz",
+      "nome": "Camiseta Jesus e a Cruz",
+      "descricao": "Camiseta KADOSH com a estampa O nome “Jesus” com coração e a cruz.\n\nDisponível nas cores preta, azul e nude.",
+      "fotos": [
+        {
+          "arquivo": "jesus-e-a-cruz-preta.webp",
+          "cor": "Preto"
+        },
+        {
+          "arquivo": "jesus-e-a-cruz-azul.webp",
+          "cor": "Azul"
+        },
+        {
+          "arquivo": "jesus-e-a-cruz-nude.webp",
+          "cor": "Nude"
+        }
+      ]
+    },
+    {
+      "pagina": 15,
+      "slug": "camiseta-jesus-o-caminho-circular",
+      "nome": "Camiseta Jesus, o Caminho (Círculo)",
+      "descricao": "Camiseta KADOSH com a estampa “Jesus — o caminho, a verdade e a vida”, em círculo.\n\nDisponível nas cores preta, azul e nude.",
+      "fotos": [
+        {
+          "arquivo": "jesus-o-caminho-circular-preta.webp",
+          "cor": "Preto"
+        },
+        {
+          "arquivo": "jesus-o-caminho-circular-azul.webp",
+          "cor": "Azul"
+        },
+        {
+          "arquivo": "jesus-o-caminho-circular-nude.webp",
+          "cor": "Nude"
+        }
+      ]
+    },
+    {
+      "pagina": 16,
+      "slug": "camiseta-guerreiros-de-cristo",
+      "nome": "Camiseta Guerreiros de Cristo",
+      "descricao": "Camiseta KADOSH com a estampa Guerreiro de armadura com leão, escudo e a Bíblia: “Guerreiros de Cristo”.\n\nDisponível nas cores preta, azul e nude.",
+      "fotos": [
+        {
+          "arquivo": "guerreiros-de-cristo-preta.webp",
+          "cor": "Preto"
+        },
+        {
+          "arquivo": "guerreiros-de-cristo-azul.webp",
+          "cor": "Azul"
+        },
+        {
+          "arquivo": "guerreiros-de-cristo-nude.webp",
+          "cor": "Nude"
+        }
+      ]
+    },
+    {
+      "pagina": 17,
+      "slug": "camiseta-porque-ele-vive",
+      "nome": "Camiseta Porque Ele Vive",
+      "descricao": "Camiseta KADOSH com a estampa “Porque Ele vive.”\n\nDisponível nas cores preta, azul e nude.",
+      "fotos": [
+        {
+          "arquivo": "porque-ele-vive-preta.webp",
+          "cor": "Preto"
+        },
+        {
+          "arquivo": "porque-ele-vive-azul.webp",
+          "cor": "Azul"
+        },
+        {
+          "arquivo": "porque-ele-vive-nude.webp",
+          "cor": "Nude"
+        }
+      ]
+    },
+    {
+      "pagina": 18,
+      "slug": "camiseta-jesus-o-caminho-a-verdade-e-a-vida",
+      "nome": "Camiseta Jesus é o Caminho, a Verdade e a Vida",
+      "descricao": "Camiseta KADOSH com a estampa “Jesus é o caminho, a verdade e a vida.” — João 14:6\n\nDisponível nas cores preta, azul e nude.",
+      "fotos": [
+        {
+          "arquivo": "jesus-o-caminho-a-verdade-e-a-vida-preta.webp",
+          "cor": "Preto"
+        },
+        {
+          "arquivo": "jesus-o-caminho-a-verdade-e-a-vida-azul.webp",
+          "cor": "Azul"
+        },
+        {
+          "arquivo": "jesus-o-caminho-a-verdade-e-a-vida-nude.webp",
+          "cor": "Nude"
+        }
+      ]
+    }
+  ]
+}

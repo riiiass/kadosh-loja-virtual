@@ -124,6 +124,8 @@ model ProductImage {
   product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
   url       String
   position  Int     @default(0)
+  /// cor da variação que a foto mostra (ex.: "Nude"); vazio = vale para todas as cores
+  color     String?
 }
 
 model ProductVariant {

@@ -14,15 +14,18 @@ type Props = {
   variants: Variant[];
   /** mostra o link "Guia de medidas" (abre a aba de medidas) */
   hasSizeGuide?: boolean;
+  /** avisa a galeria quando a cliente troca de cor */
+  onColorChange?: (color: string) => void;
 };
 
-export function ProductPurchase({ productId, retailPriceCents, wholesalePriceCents, wholesaleMinQty, variants, hasSizeGuide = false }: Props) {
+export function ProductPurchase({ productId, retailPriceCents, wholesalePriceCents, wholesaleMinQty, variants, hasSizeGuide = false, onColorChange }: Props) {
   const colors = useMemo(() => [...new Set(variants.map((v) => v.color))], [variants]);
   const sizes = useMemo(() => sortSizes([...new Set(variants.map((v) => v.size))]), [variants]);
   const find = (c: string, s: string) => variants.find((v) => v.color === c && v.size === s);
   const colorHasStock = (c: string) => variants.some((v) => v.color === c && v.available > 0);
 
   const [color, setColor] = useState(colors.find(colorHasStock) ?? colors[0]);
+  useEffect(() => { if (color) onColorChange?.(color); }, [color, onColorChange]);
   const [size, setSize] = useState<string | null>(null);
   const [qty, setQty] = useState(1);
   const [justAdded, setJustAdded] = useState(false);
