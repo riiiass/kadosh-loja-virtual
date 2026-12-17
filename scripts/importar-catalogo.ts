@@ -17,7 +17,7 @@ import { slugify } from "../src/lib/slug";
 type Foto = { arquivo: string; cor: string };
 type Produto = { pagina?: number; slug: string; nome: string; descricao: string; fotos: Foto[]; categoria?: string; cores?: string[] };
 type Catalogo = {
-  padrao: { precoVarejoCentavos: number; precoAtacadoCentavos: number; minimoAtacado: number; categoria: string; tamanhos: string[]; estoqueInicial: number; publicar: boolean; cores?: string[] };
+  padrao: { precoVarejoCentavos: number; precoAtacadoCentavos: number; minimoAtacado: number; categoria: string; categoriaNome?: string; tamanhos: string[]; estoqueInicial: number; publicar: boolean; cores?: string[] };
   produtos: Produto[];
 };
 
@@ -38,6 +38,11 @@ async function main() {
   if (!p.tamanhos?.length) falhar('Defina "tamanhos" em catalogo/catalogo.json (ex.: ["P","M","G","GG"]).');
   if (!Number.isInteger(p.estoqueInicial) || p.estoqueInicial < 0) falhar('"estoqueInicial" precisa ser um número inteiro (0 ou mais).');
 
+  // cria a categoria padrão se ela ainda não existir (ex.: "Unissex")
+  if (p.categoriaNome && !(await prisma.category.findUnique({ where: { slug: p.categoria } }))) {
+    await prisma.category.create({ data: { name: p.categoriaNome, slug: p.categoria } });
+    console.log(`+ categoria criada: ${p.categoriaNome}`);
+  }
   const categorias = new Map((await prisma.category.findMany()).map((c) => [c.slug, c.id]));
   const sizes = p.tamanhos.map((s) => s.trim().toUpperCase());
   let criados = 0, pulados = 0, fotos = 0;

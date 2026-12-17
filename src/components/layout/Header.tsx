@@ -16,12 +16,13 @@ const cat = (c: string) => [
 const MEGA: Record<MegaKey, { title: string; links: readonly (readonly [string, string])[]; cta: [string, string] }> = {
   masculino: { title: "Masculino", links: cat("masculino"), cta: ["Ver coleção masculina", "/produtos?categoria=masculino"] },
   feminino: { title: "Feminino", links: cat("feminino"), cta: ["Ver coleção feminina", "/produtos?categoria=feminino"] },
-  colecoes: { title: "Coleções", links: [["Coleção masculina", "/produtos?categoria=masculino"], ["Coleção feminina", "/produtos?categoria=feminino"], ["Todos os produtos", "/produtos"]], cta: ["Explorar tudo", "/colecoes"] },
+  colecoes: { title: "Coleções", links: [["Coleção masculina", "/produtos?categoria=masculino"], ["Coleção feminina", "/produtos?categoria=feminino"], ["Unissex", "/produtos?categoria=unissex"], ["Todos os produtos", "/produtos"]], cta: ["Explorar tudo", "/colecoes"] },
 };
 const nav: { href: string; label: string; mega?: MegaKey }[] = [
   { href: "/", label: "Início" },
   { href: "/produtos?categoria=masculino", label: "Masculino", mega: "masculino" },
   { href: "/produtos?categoria=feminino", label: "Feminino", mega: "feminino" },
+  { href: "/produtos?categoria=unissex", label: "Unissex" },
   { href: "/colecoes", label: "Coleções", mega: "colecoes" },
   { href: "/sobre", label: "Sobre" },
   { href: "/contato", label: "Contato" },

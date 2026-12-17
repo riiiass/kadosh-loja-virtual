@@ -1,13 +1,19 @@
 {
-  "_leia": "Catálogo das camisetas (PDF enviado pela Bre em 17/12/2026). Importar com: npm run catalogo:importar. Preços em centavos. Rodar de novo não duplica: produtos já existentes (mesmo slug) são pulados.",
+  "_leia": "Catálogo das camisetas (PDF enviado pela Bre em 17/12/2026). Importar com: npm run catalogo:importar. Preços em centavos. Rodar de novo não duplica: produtos já existentes (mesmo slug) são pulados. Estoque alto de propósito: as camisetas lisas estão prontas e a estampa é feita depois da escolha da cliente (sob encomenda).",
   "padrao": {
     "precoVarejoCentavos": 5999,
     "precoAtacadoCentavos": 4999,
     "minimoAtacado": 10,
-    "categoria": "PENDENTE",
-    "tamanhos": [],
-    "estoqueInicial": 0,
-    "publicar": false
+    "categoria": "unissex",
+    "categoriaNome": "Unissex",
+    "tamanhos": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ],
+    "estoqueInicial": 1000,
+    "publicar": true
   },
   "produtos": [
     {
@@ -174,7 +180,7 @@
       "pagina": 9,
       "slug": "camiseta-jesus-meu-melhor-amigo",
       "nome": "Camiseta Jesus, Meu Melhor Amigo",
-      "descricao": "Camiseta KADOSH com a estampa “Jesus, meu melhor amigo.”\n\nDisponível nas cores preta, azul e nude.",
+      "descricao": "Camiseta KADOSH com a estampa “Jesus, meu melhor amigo.”\n\nDisponível nas cores preta e azul.",
       "fotos": [
         {
           "arquivo": "jesus-meu-melhor-amigo-preta.webp",

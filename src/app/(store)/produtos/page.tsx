@@ -25,7 +25,7 @@ function activeChips(f: Filters) {
   return chips;
 }
 
-const TITLES: Record<string, string> = { masculino: "Coleção Masculina", feminino: "Coleção Feminina" };
+const TITLES: Record<string, string> = { masculino: "Coleção Masculina", feminino: "Coleção Feminina", unissex: "Coleção Unissex" };
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const f = parseCatalogParams(await searchParams);

@@ -7,7 +7,7 @@ import { Search, X } from "lucide-react";
 import { formatBRL } from "@/lib/utils";
 
 type Result = { name: string; slug: string; priceCents: number; imageUrl: string | null };
-const quick = [["Masculino", "/produtos?categoria=masculino"], ["Feminino", "/produtos?categoria=feminino"], ["Lançamentos", "/produtos?ordem=recentes"], ["Mais vendidos", "/produtos?ordem=vendidos"]];
+const quick = [["Masculino", "/produtos?categoria=masculino"], ["Feminino", "/produtos?categoria=feminino"], ["Unissex", "/produtos?categoria=unissex"], ["Lançamentos", "/produtos?ordem=recentes"], ["Mais vendidos", "/produtos?ordem=vendidos"]];
 
 export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [q, setQ] = useState("");

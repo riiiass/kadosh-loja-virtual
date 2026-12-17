@@ -152,3 +152,4 @@
 - Aba de detalhe mostra um close da estampa (foto principal ampliada)
 - Cores: "Azul" agora é o azul-marinho das peças e "Nude" foi ajustado ao tom das fotos
 - Página 9 do PDF: a foto nude é de outra estampa; não foi usada (ver `catalogo/LEIA-ME.md`)
+- Decisões da Bre: categoria nova **Unissex** (criada pelo importador; link no menu, na busca e em Coleções), tamanhos P/M/G/GG, estoque inicial 1000 por variação (camisetas lisas prontas, estampa feita sob encomenda), publicadas; "Jesus, Meu Melhor Amigo" só em preta e azul

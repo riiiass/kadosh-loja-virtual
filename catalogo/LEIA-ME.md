@@ -2,7 +2,7 @@
 
 Fotos recortadas dos prints do PDF (só a foto, sem a tela do celular), convertidas para WebP. Nome: `<estampa>-<cor>.webp`.
 
-Preços: varejo **R$ 59,99**, atacado **R$ 49,99** (a partir de 10 peças do mesmo modelo).
+Preços: varejo **R$ 59,99**, atacado **R$ 49,99** (a partir de 10 peças do mesmo modelo). Categoria **Unissex** (criada na importação), tamanhos **P, M, G, GG**, estoque inicial **1000** por cor e tamanho (estampa sob encomenda), publicadas.
 
 | Pág. | Produto | Preta | Azul | Nude |
 |---|---|---|---|---|
@@ -14,7 +14,7 @@ Preços: varejo **R$ 59,99**, atacado **R$ 49,99** (a partir de 10 peças do mes
 | 6 | Camiseta Deus é Bom Todo o Tempo | `deus-e-bom-todo-o-tempo-preta.webp` | `deus-e-bom-todo-o-tempo-azul.webp` | `deus-e-bom-todo-o-tempo-nude.webp` |
 | 7 | Camiseta Jesus, Sempre com Você | `jesus-sempre-com-voce-preta.webp` | `jesus-sempre-com-voce-azul.webp` | `jesus-sempre-com-voce-nude.webp` |
 | 8 | Camiseta Cristo Vive em Mim | `cristo-vive-em-mim-preta.webp` | `cristo-vive-em-mim-azul.webp` | `cristo-vive-em-mim-nude.webp` |
-| 9 | Camiseta Jesus, Meu Melhor Amigo | `jesus-meu-melhor-amigo-preta.webp` | `jesus-meu-melhor-amigo-azul.webp` | **falta** (ver abaixo) |
+| 9 | Camiseta Jesus, Meu Melhor Amigo | `jesus-meu-melhor-amigo-preta.webp` | `jesus-meu-melhor-amigo-azul.webp` | — (só preta e azul) |
 | 10 | Camiseta Jesus Is King | `jesus-is-king-preta.webp` | `jesus-is-king-azul.webp` | `jesus-is-king-nude.webp` |
 | 11 | Camiseta Eu Entrego, Eu Confio | `eu-entrego-eu-confio-preta.webp` | `eu-entrego-eu-confio-azul.webp` | `eu-entrego-eu-confio-nude.webp` |
 | 12 | Camiseta Eu Sou | `eu-sou-preta.webp` | `eu-sou-azul.webp` | `eu-sou-nude.webp` |
@@ -26,10 +26,10 @@ Preços: varejo **R$ 59,99**, atacado **R$ 49,99** (a partir de 10 peças do mes
 | 18 | Camiseta Jesus é o Caminho, a Verdade e a Vida | `jesus-o-caminho-a-verdade-e-a-vida-preta.webp` | `jesus-o-caminho-a-verdade-e-a-vida-azul.webp` | `jesus-o-caminho-a-verdade-e-a-vida-nude.webp` |
 
 ## Para conferir
-- **Página 9:** a foto nude veio com outra estampa (“Jesus é o Caminho, a Verdade e a Vida”, a mesma da página 18). Ela está em `conferir-pagina-9-nude.webp` e **não** foi usada. Por isso “Jesus, Meu Melhor Amigo” está só em preta e azul até chegar a foto certa.
+- **Página 9:** a foto nude veio com outra estampa (“Jesus é o Caminho, a Verdade e a Vida”, a mesma da página 18). Ela está em `conferir-pagina-9-nude.webp` e **não** foi usada. Decisão da Bre: “Jesus, Meu Melhor Amigo” fica só em preta e azul.
 - As fotos vieram de prints do celular (540 px de largura). Se tiver os arquivos originais, a qualidade na loja melhora bastante.
 
 ## Como importar
-1. Preencha em `catalogo.json`: `categoria` (`masculino` ou `feminino`, ou por produto), `tamanhos` e `estoqueInicial`; `publicar: true` para aparecer na loja.
+1. Já está tudo preenchido em `catalogo.json` (categoria, tamanhos, estoque e publicar).
 2. No PowerShell, na pasta do projeto: `npm run catalogo:importar` (usa o banco do `.env`).
 3. Rodar de novo não duplica: quem já existe é pulado.
