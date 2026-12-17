@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
@@ -28,7 +29,7 @@ export function Hero({ imageUrl }: { imageUrl?: string }) {
     <section ref={ref} className="relative flex min-h-[88vh] items-center overflow-hidden bg-ink text-bone">
       <motion.div style={{ y: artY, scale: artScale }} className="pointer-events-none absolute inset-0">
         {imageUrl ? (
-          <img src={imageUrl} alt="" className="h-full w-full object-cover opacity-70" />
+          <Image src={imageUrl} alt="" fill priority sizes="100vw" className="object-cover opacity-70" />
         ) : (
           <svg viewBox={FISH_VIEWBOX} className="absolute -right-[10%] top-1/2 w-[900px] max-w-none -translate-y-1/2 text-gold opacity-[.2]" fill="none" stroke="currentColor" strokeWidth=".3" strokeLinejoin="round" aria-hidden>
             {[FISH_BODY, FISH_TAIL].map((d, i) => (

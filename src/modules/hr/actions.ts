@@ -1,4 +1,5 @@
 "use server";
+import { deleteMedia, saveMedia } from "@/lib/storage";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -113,7 +114,7 @@ export async function addAbsence(_: ActionState, f: FormData): Promise<ActionSta
     const bytes = new Uint8Array(await file.arrayBuffer());
     const mime = detectMime(bytes, true);
     if (!mime) return fail("Envie o atestado em PDF, JPG, PNG ou WebP.");
-    attachmentId = (await prisma.media.create({ data: { mime, size: bytes.length, data: Buffer.from(bytes), private: true } })).id;
+    attachmentId = (await saveMedia(bytes, mime, { private: true })).id;
   }
   await prisma.absence.create({ data: { employeeId: str(f, "employeeId"), startDate, days, type: type as "UNJUSTIFIED" | "JUSTIFIED" | "MEDICAL", reason: str(f, "reason").slice(0, 300) || null, attachmentId } });
   log(`lançou ausência (${type}, ${days} dia/s)`, admin.email);
@@ -148,8 +149,8 @@ export async function deleteRecord(_: ActionState, f: FormData): Promise<ActionS
   if (!(kind in MODELS)) return fail("Registro inválido.");
   if (kind === "absence") {
     const a = await prisma.absence.findUnique({ where: { id } });
-    if (a?.attachmentId) await prisma.media.deleteMany({ where: { id: a.attachmentId } });
     await prisma.absence.deleteMany({ where: { id } });
+    await deleteMedia([a?.attachmentId]);
   } else if (kind === "time") await prisma.timeEntry.deleteMany({ where: { id } });
   else if (kind === "production") await prisma.productionEntry.deleteMany({ where: { id } });
   else await prisma.employeePayment.deleteMany({ where: { id } });

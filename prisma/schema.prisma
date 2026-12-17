@@ -208,7 +208,10 @@ model Media {
   id        String   @id @default(cuid())
   mime      String
   size      Int
-  data      Bytes
+  /// bytes no banco: só fora do Netlify ou em arquivos antigos (ver src/lib/storage.ts)
+  data       Bytes?
+  /// chave no Netlify Blobs; quando preenchida, os bytes ficam fora do banco
+  storageKey String?
   /// true = só o painel pode abrir (ex.: atestados)
   private   Boolean  @default(false)
   createdAt DateTime @default(now())

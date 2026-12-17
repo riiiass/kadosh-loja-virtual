@@ -113,3 +113,11 @@
 - CI: Postgres descartável + `prisma migrate deploy` para rodar o teste de integração
 - Banco de produção conferido: migrations e seed já aplicados
 - Novo `docs/LANCAMENTO.md`: passo a passo (Windows) dos itens que dependem da dona
+
+## 0.16.0 — Fase 2: fotos fora do banco
+- Dependência: `@netlify/blobs` (armazenamento de arquivos do próprio Netlify, sem conta nova)
+- `src/lib/storage.ts`: no Netlify, fotos vão para o Blobs (`kadosh-media`) e atestados para uma store separada (`kadosh-private`); fora do Netlify continuam no banco. Arquivos antigos no banco seguem funcionando
+- Migration `media_storage`: `Media.storageKey` (nova) e `Media.data` opcional. Não apaga dados
+- `/api/media/[id]`: fotos públicas com cache de CDN do Netlify (1 ano, imutável); atestados continuam só para a admin, sem cache
+- Loja usa `next/image` (AVIF/WebP, tamanhos responsivos) em cards, galeria, carrinho, mini-carrinho, busca e hero
+- Teste de integração do armazenamento com o servidor local do Netlify Blobs

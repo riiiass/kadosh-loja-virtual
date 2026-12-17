@@ -48,7 +48,11 @@ Copie o resultado para `AUTH_SECRET` no `.env` (e use o mesmo no Netlify).
 
 ## 2. Publicar no Netlify
 
-O banco de produção **já está pronto**: as 5 migrations estão aplicadas e o administrador e as categorias existem (conferido em 17/12/2026). Não precisa rodar migration agora.
+O administrador e as categorias já existem no banco de produção. Antes do primeiro deploy, aplique as migrations novas (só acrescentam colunas, não apagam nada). No PowerShell, com o `.env` apontando para o Neon:
+```
+npx prisma migrate deploy
+```
+Deve terminar com `All migrations have been successfully applied.`
 
 1. Entre em https://app.netlify.com e faça login **com o GitHub**.
 2. **Add new project → Import an existing project → GitHub**. Autorize o Netlify e escolha o repositório **riiiass/kadosh-loja-virtual**.

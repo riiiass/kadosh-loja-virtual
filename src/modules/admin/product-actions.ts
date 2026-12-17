@@ -1,4 +1,5 @@
 "use server";
+import { deleteMedia } from "@/lib/storage";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -109,7 +110,7 @@ export async function removeImage(_: ActionState, f: FormData): Promise<ActionSt
   const img = await prisma.productImage.findUnique({ where: { id: str(f, "imageId") } });
   if (!img) return fail("Imagem não encontrada.");
   await prisma.productImage.delete({ where: { id: img.id } });
-  if (img.mediaId) await prisma.media.deleteMany({ where: { id: img.mediaId } });
+  await deleteMedia([img.mediaId]);
   refresh();
   return done("Foto removida.");
 }
@@ -143,8 +144,8 @@ export async function deleteProduct(_: ActionState, f: FormData): Promise<Action
   await prisma.$transaction([
     prisma.stockMovement.deleteMany({ where: { variantId: { in: variants.map((v) => v.id) } } }),
     prisma.product.delete({ where: { id } }),
-    prisma.media.deleteMany({ where: { id: { in: images.map((i) => i.mediaId).filter((m): m is string => !!m) } } }),
   ]);
+  await deleteMedia(images.map((i) => i.mediaId));
   refresh();
   redirect("/admin/produtos");
 }
