@@ -34,7 +34,7 @@ Ao terminar cada item: `npm run typecheck`, `npm test`, `npm run build` passando
 - [ ] **Carrinho abandonado:** salvar e-mail no checkout e enviar lembrete (com consentimento) após X horas.
 - [ ] **SEO e redes:** `sitemap.xml`, `robots.txt`, metadados e imagem Open Graph por produto, dados estruturados `Product`, feed para Google Merchant e catálogo do Instagram.
 - [ ] **Métricas:** GA4 e Meta Pixel **só após consentimento** (banner de cookies LGPD), eventos de e-commerce (view_item, add_to_cart, begin_checkout, purchase).
-- [ ] **Página de produto:** guia de medidas visual e "qual meu tamanho".
+- [ ] **Página de produto:** guia de medidas visual e "qual meu tamanho". _0.18.0: galeria com zoom, abas, "Guia de medidas" (texto do produto), relacionados e desenho da peça sem foto; falta a tabela visual e o "qual meu tamanho"._
 
 ## Fase 3 — Para durar (operação da confecção)
 - [ ] **Backup diário** do banco (o Neon gratuito guarda poucas horas): exportação agendada para armazenamento externo + instrução de restauração.

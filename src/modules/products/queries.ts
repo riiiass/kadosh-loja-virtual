@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import type { CatalogFilters } from "./params";
+import { productBadges } from "./badges";
 
 const SOLD_STATUSES = ["PAID", "PROCESSING", "READY_TO_SHIP", "SHIPPED", "DELIVERED"] as const;
 const cardInclude = {
@@ -14,6 +15,28 @@ export async function getFeaturedProducts(limit = 4) {
       orderBy: { createdAt: "desc" },
       take: limit,
       include: cardInclude,
+    });
+  } catch {
+    return [];
+  }
+}
+
+/** Peças da arara da home: as mais recentes, com estoque e selos calculados no servidor. */
+export async function getRackProducts(limit = 10, lowStock = 5) {
+  try {
+    const rows = await prisma.product.findMany({
+      where: { published: true, archived: false },
+      orderBy: { createdAt: "desc" },
+      take: limit,
+      include: { images: { orderBy: { position: "asc" }, take: 1 }, variants: { where: { active: true }, select: { color: true, stock: true, reserved: true } } },
+    });
+    return rows.map((p) => {
+      const available = p.variants.reduce((s, v) => s + Math.max(0, v.stock - v.reserved), 0);
+      const color = p.variants.find((v) => v.stock - v.reserved > 0)?.color ?? p.variants[0]?.color ?? "Preto";
+      return {
+        slug: p.slug, name: p.name, retailPriceCents: p.retailPriceCents, wholesalePriceCents: p.wholesalePriceCents, wholesaleMinQty: p.wholesaleMinQty,
+        imageUrl: p.images[0]?.url ?? null, color, badges: productBadges({ createdAt: p.createdAt, available }, { lowStock }),
+      };
     });
   } catch {
     return [];
@@ -82,6 +105,22 @@ export function getProductBySlug(slug: string) {
       variants: { where: { active: true } },
     },
   });
+}
+
+/** "Você também pode gostar": mesma categoria, sem o próprio produto; completa com outros se faltar. */
+export async function getRelatedProducts(productId: string, categoryId: string, limit = 4) {
+  try {
+    const base = { published: true, archived: false, id: { not: productId } };
+    const same = await prisma.product.findMany({ where: { ...base, categoryId }, orderBy: { createdAt: "desc" }, take: limit, include: cardInclude });
+    if (same.length >= limit) return same;
+    const more = await prisma.product.findMany({
+      where: { ...base, id: { notIn: [productId, ...same.map((p) => p.id)] } },
+      orderBy: { createdAt: "desc" }, take: limit - same.length, include: cardInclude,
+    });
+    return [...same, ...more];
+  } catch {
+    return [];
+  }
 }
 
 export async function searchProducts(q: string, limit = 6) {

@@ -49,3 +49,7 @@
     color-scheme: dark;
   }
 }
+
+/* Arara da home: a peça balança no cabide ao passar o mouse/foco (desligado com prefers-reduced-motion acima) */
+@keyframes swing { 0% { rotate: 0deg; } 30% { rotate: 3.5deg; } 65% { rotate: -2.5deg; } 100% { rotate: 0deg; } }
+.rack-item:hover .rack-garment, .rack-item:focus-within .rack-garment { animation: swing 1.1s ease-in-out; }

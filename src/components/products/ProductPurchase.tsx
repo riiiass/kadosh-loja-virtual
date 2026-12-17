@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Minus, Plus, Truck, ShieldCheck, Check } from "lucide-react";
+import { Minus, Plus, Truck, ShieldCheck, Check, RefreshCcw, Ruler } from "lucide-react";
 import { formatBRL } from "@/lib/utils";
 import { colorHex, sortSizes } from "@/lib/colors";
 import { priceCart } from "@/modules/pricing/engine";
@@ -12,9 +12,11 @@ type Props = {
   productId: string;
   retailPriceCents: number; wholesalePriceCents: number; wholesaleMinQty: number;
   variants: Variant[];
+  /** mostra o link "Guia de medidas" (abre a aba de medidas) */
+  hasSizeGuide?: boolean;
 };
 
-export function ProductPurchase({ productId, retailPriceCents, wholesalePriceCents, wholesaleMinQty, variants }: Props) {
+export function ProductPurchase({ productId, retailPriceCents, wholesalePriceCents, wholesaleMinQty, variants, hasSizeGuide = false }: Props) {
   const colors = useMemo(() => [...new Set(variants.map((v) => v.color))], [variants]);
   const sizes = useMemo(() => sortSizes([...new Set(variants.map((v) => v.size))]), [variants]);
   const find = (c: string, s: string) => variants.find((v) => v.color === c && v.size === s);
@@ -96,7 +98,10 @@ export function ProductPurchase({ productId, retailPriceCents, wholesalePriceCen
       </fieldset>
 
       <fieldset className="mt-6">
-        <legend className="mb-3 text-sm">Tamanho</legend>
+        <legend className="mb-3 flex w-full items-center justify-between text-sm">
+          <span>Tamanho</span>
+          {hasSizeGuide && <a href="#medidas" className="flex items-center gap-1 text-xs text-bronze underline underline-offset-4 hover:text-ink"><Ruler size={14} /> Guia de medidas</a>}
+        </legend>
         <div className="flex flex-wrap gap-2">
           {sizes.map((s) => {
             const v = find(color, s);
@@ -137,6 +142,7 @@ export function ProductPurchase({ productId, retailPriceCents, wholesalePriceCen
       <ul className="mt-6 flex flex-wrap gap-5 border-t border-ink/10 pt-5 text-xs">
         <li className="flex items-center gap-2"><Truck size={16} className="text-gold" /> Entrega para todo o Brasil</li>
         <li className="flex items-center gap-2"><ShieldCheck size={16} className="text-gold" /> Compra segura</li>
+        <li><Link href="/politicas/trocas" className="flex items-center gap-2 hover:underline"><RefreshCcw size={16} className="text-gold" /> Trocas e devoluções</Link></li>
       </ul>
       <div className={`fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-4 border-t border-ink/10 bg-white px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-8px_24px_rgba(0,0,0,.08)] transition-transform duration-300 lg:hidden ${showBar ? "translate-y-0" : "translate-y-full"}`} aria-hidden={!showBar}>
         <span className="text-lg font-semibold">{formatBRL(isWholesale ? unit : retailPriceCents)}</span>

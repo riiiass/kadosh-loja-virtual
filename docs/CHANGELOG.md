@@ -127,3 +127,10 @@
 - Painel: nova tela **Banners** (criar, editar, trocar imagem, ativar/desativar, ordem, excluir)
 - Home: o hero e a faixa "Explore as coleções" usam os banners ativos; sem banner, mantêm o visual padrão
 - Links validados (`modules/banners/validation.ts`): só endereços da loja ou https (bloqueia `javascript:` e similares)
+
+## 0.18.0 — Arara, desenhos e página de produto (inspirada nas referências da Bre)
+- Home: seção "Na arara" — peças penduradas em cabides desenhados num varão, com rolagem, setas, balanço ao passar o mouse e etiquetas reais (Novo ≤ 30 dias, Últimas unidades, Esgotado). Nada de desconto ou avaliação inventados
+- `ShirtArt`: camiseta desenhada (SVG) na cor da variação com o peixe dourado; aparece quando o produto ainda não tem foto (card, galeria, arara e detalhe)
+- Página de produto: miniaturas na lateral, zoom em tela cheia (Esc fecha), selos, link "Guia de medidas" que abre a aba de medidas, item "Trocas e devoluções" na faixa de confiança, abas (Descrição, Tecido e cuidados, Medidas, Entrega e trocas) com imagem de detalhe (2ª foto ou desenho) e "Você também pode gostar" (mesma categoria)
+- Mais cores no mapa `lib/colors.ts` (off-white, vinho, cinza, azul, verde, rosa, nude etc.)
+- Teste de integração tira da loja o produto de teste ao terminar
