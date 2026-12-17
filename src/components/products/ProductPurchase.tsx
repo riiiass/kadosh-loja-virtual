@@ -16,9 +16,11 @@ type Props = {
   hasSizeGuide?: boolean;
   /** avisa a galeria quando a cliente troca de cor */
   onColorChange?: (color: string) => void;
+  /** parcelamento máximo do PagBank (configurações); null = não mostra número */
+  installments?: number | null;
 };
 
-export function ProductPurchase({ productId, retailPriceCents, wholesalePriceCents, wholesaleMinQty, variants, hasSizeGuide = false, onColorChange }: Props) {
+export function ProductPurchase({ productId, retailPriceCents, wholesalePriceCents, wholesaleMinQty, variants, hasSizeGuide = false, onColorChange, installments = null }: Props) {
   const colors = useMemo(() => [...new Set(variants.map((v) => v.color))], [variants]);
   const sizes = useMemo(() => sortSizes([...new Set(variants.map((v) => v.size))]), [variants]);
   const find = (c: string, s: string) => variants.find((v) => v.color === c && v.size === s);
@@ -76,7 +78,7 @@ export function ProductPurchase({ productId, retailPriceCents, wholesalePriceCen
   return (
     <div>
       <p className="text-3xl font-semibold">{formatBRL(isWholesale ? unit : retailPriceCents)}</p>
-      <p className="mt-1 text-xs text-bronze">ou em até 6x de {formatBRL(Math.ceil(retailPriceCents / 6))} sem juros</p>
+      <p className="mt-1 text-xs text-bronze">{installments && installments > 1 ? `ou parcele em até ${installments}x no cartão` : "ou parcele no cartão de crédito"}</p>
 
       <div className="mt-5 border border-gold/50 bg-white p-4 text-sm" role="status">
         <p className="font-semibold">Atacado: {formatBRL(wholesalePriceCents)} por unidade</p>

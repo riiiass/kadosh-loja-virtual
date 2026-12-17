@@ -20,7 +20,7 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   // fotos vêm de /api/media (Netlify Blobs ou banco); o next/image gera os tamanhos responsivos
-  images: { localPatterns: [{ pathname: "/api/media/**" }, { pathname: "/img/**" }], formats: ["image/avif", "image/webp"] },
+  images: { localPatterns: [{ pathname: "/api/media/**" }, { pathname: "/img/**" }], formats: ["image/avif", "image/webp"], qualities: [75, 90] },
   // atestados (até 3 MB) são enviados por Server Action; o padrão é 1 MB
   experimental: { serverActions: { bodySizeLimit: "4mb" } },
   async headers() {

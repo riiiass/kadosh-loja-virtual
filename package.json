@@ -12,6 +12,7 @@
     "db:migrate": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts",
     "catalogo:importar": "tsx scripts/importar-catalogo.ts",
+    "catalogo:atualizar-fotos": "tsx scripts/atualizar-fotos-catalogo.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

@@ -37,7 +37,7 @@ export function ProductTabs({ tabs, detailImage, fallbackColor }: { tabs: Tab[];
       <div className="relative aspect-[4/3] max-h-[420px] w-full overflow-hidden rounded-sm bg-[#EFEAE0]">
         {detailImage ? (
           // close da estampa: a foto principal ampliada na altura do peito
-          <Image src={detailImage} alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" className="origin-[50%_42%] scale-[1.9] object-cover" />
+          <Image src={detailImage} alt="" fill quality={90} sizes="(max-width: 1024px) 100vw, 50vw" className="origin-[50%_42%] scale-[1.9] object-cover" />
         ) : (
           <OfficialShirt color={fallbackColor} sizes="(max-width: 1024px) 100vw, 50vw" label={false} className="origin-[50%_42%] scale-[1.9]" />
         )}
