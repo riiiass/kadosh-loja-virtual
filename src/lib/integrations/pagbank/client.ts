@@ -10,6 +10,8 @@ type CheckoutInput = {
   items: { id: string; name: string; quantity: number; unitPriceCents: number }[];
   shippingCents: number;
   expiresAt: Date;
+  /** limite de parcelas configurado no painel; vazio = padrão da conta PagBank */
+  installmentsLimit?: number | null;
 };
 
 /** Cria um Checkout PagBank (página de pagamento hospedada, Pix e cartão). Retorna o id e o link de pagamento. */
@@ -26,7 +28,7 @@ export async function createCheckout(i: CheckoutInput): Promise<{ id: string; pa
     items: i.items.map((it) => ({ reference_id: it.id, name: it.name.slice(0, 100), quantity: it.quantity, unit_amount: it.unitPriceCents })),
     shipping: { type: "FIXED", amount: i.shippingCents },
     payment_methods: [{ type: "PIX" }, { type: "CREDIT_CARD" }],
-    payment_methods_configs: [{ type: "CREDIT_CARD", config_options: [{ option: "INSTALLMENTS_LIMIT", value: "6" }] }],
+    ...(i.installmentsLimit ? { payment_methods_configs: [{ type: "CREDIT_CARD", config_options: [{ option: "INSTALLMENTS_LIMIT", value: String(i.installmentsLimit) }] }] } : {}),
     soft_descriptor: "KADOSH",
     // o PagBank só aceita URLs públicas com HTTPS; em localhost elas ficam de fora (o checkout funciona sem elas)
     ...(https ? { redirect_url: `${site}/pedido/${i.orderId}?retorno=pending`, return_url: `${site}/checkout`, notification_urls: [hook], payment_notification_urls: [hook] } : {}),

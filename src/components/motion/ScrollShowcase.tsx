@@ -2,38 +2,19 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { FISH_BODY, FISH_TAIL } from "@/components/ui/FishMark";
 
+/** Camiseta real da coleção, recortada (sem fundo), nas três cores. Arquivos em public/img/vitrine. */
+const ESTAMPA = "ele-veio-para-salvar";
 const COLORS = [
-  { name: "Preto", hex: "#080808", emblem: "#C9A15A" },
-  { name: "Bege", hex: "#D9C3A0", emblem: "#080808" },
-  { name: "Marinho", hex: "#14213D", emblem: "#C9A15A" },
-  { name: "Verde militar", hex: "#3B4A2F", emblem: "#C9A15A" },
+  { name: "Preta", hex: "#080808", src: `/img/vitrine/${ESTAMPA}-preta.webp` },
+  { name: "Azul", hex: "#1A2747", src: `/img/vitrine/${ESTAMPA}-azul.webp` },
+  { name: "Nude", hex: "#E3BE9A", src: `/img/vitrine/${ESTAMPA}-nude.webp` },
 ];
-const SHIRT = "M70 8L38 20 6 62l28 22 18-16v140h96V68l18 16 28-22-32-42-32-12Q100 40 70 8Z";
 
-type Face = { fill: MotionValue<string> | string; emblem: MotionValue<string> | string; back?: boolean };
-
-function ShirtFace({ fill, emblem, back }: Face) {
-  return (
-    <svg viewBox="0 0 200 220" className="h-full w-full drop-shadow-[0_24px_40px_rgba(0,0,0,.45)]" aria-hidden>
-      <motion.path d={SHIRT} style={{ fill }} stroke="rgba(255,255,255,.14)" strokeWidth="1" />
-      <path d="M70 8Q100 40 130 8" fill="none" stroke="rgba(255,255,255,.18)" strokeWidth="1.2" />
-      <path d="M52 198H148" stroke="rgba(255,255,255,.1)" strokeWidth="1" />
-      {back ? (
-        <>
-          <motion.text x="100" y="62" textAnchor="middle" fontSize="11" letterSpacing="3" fontFamily="Georgia, serif" style={{ fill: emblem }}>KADOSH</motion.text>
-          <motion.text x="100" y="72" textAnchor="middle" fontSize="3.4" letterSpacing="2.4" style={{ fill: emblem }}>MODA CRISTÃ</motion.text>
-        </>
-      ) : (
-        <g transform="translate(108 54) scale(.3)">
-          <motion.path d={FISH_BODY} style={{ fill: emblem }} />
-          <motion.path d={FISH_TAIL} style={{ fill: emblem }} />
-        </g>
-      )}
-    </svg>
-  );
+function Shirt({ src, priority }: { src: string; priority?: boolean }) {
+  return <Image src={src} alt="" fill priority={priority} quality={90} sizes="(max-width: 768px) 80vw, 50vmin" className="object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,.55)]" />;
 }
 
 function Callout({ p, at, eyebrow, children }: { p: MotionValue<number>; at: [number, number, number, number]; eyebrow: string; children: React.ReactNode }) {
@@ -54,25 +35,25 @@ function Animated() {
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const [idx, setIdx] = useState(0);
 
-  const rotateY = useTransform(p, [0, 0.15, 0.5, 0.8, 1], [-28, 0, 180, 360, 360]);
-  const scale = useTransform(p, [0, 0.14, 0.8, 1], [0.6, 1, 1, 2.8]);
-  const fill = useTransform(p, [0, 0.3, 0.55, 0.8], COLORS.map((c) => c.hex));
-  const emblem = useTransform(p, [0, 0.3, 0.55, 0.8], COLORS.map((c) => c.emblem));
+  // 01 entra · 02 aproxima na estampa · 03 troca as cores · 04 afasta
+  const scale = useTransform(p, [0, 0.14, 0.24, 0.42, 0.5, 0.8, 1], [0.7, 1, 1.45, 1.45, 1, 1, 0.92]);
+  const rotate = useTransform(p, [0, 0.14, 1], [-6, 0, 0]);
+  const azul = useTransform(p, [0.56, 0.62], [0, 1]);
+  const nude = useTransform(p, [0.68, 0.74], [0, 1]);
   const ctaOpacity = useTransform(p, [0.86, 0.95], [0, 1]);
-  const glow = useTransform(p, [0, 0.5, 1], [0.15, 0.3, 0.1]);
+  const glow = useTransform(p, [0, 0.5, 1], [0.18, 0.32, 0.14]);
 
-  useMotionValueEvent(p, "change", (v) => setIdx(v < 0.3 ? 0 : v < 0.55 ? 1 : v < 0.8 ? 2 : 3));
+  useMotionValueEvent(p, "change", (v) => setIdx(v < 0.62 ? 0 : v < 0.74 ? 1 : v < 0.82 ? 2 : 3));
 
   return (
     <section ref={ref} id="vitrine" className="relative h-[420vh] bg-ink text-bone" aria-label="Vitrine da peça">
       <div className="sticky top-0 flex h-dvh items-center justify-center overflow-hidden">
-        <motion.div style={{ opacity: glow }} className="absolute h-[60vmin] w-[60vmin] rounded-full bg-gold blur-[120px]" />
+        <motion.div style={{ opacity: glow }} className="absolute h-[70vmin] w-[70vmin] rounded-full bg-gold blur-[120px]" />
 
-        <motion.div style={{ scale, transformOrigin: "60% 30%" }} className="relative h-[52vmin] w-[47vmin] min-h-[260px] min-w-[240px]">
-          <motion.div style={{ rotateY, transformStyle: "preserve-3d", perspective: 1400 }} className="relative h-full w-full">
-            <div className="absolute inset-0 [backface-visibility:hidden]"><ShirtFace fill={fill} emblem={emblem} /></div>
-            <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)]"><ShirtFace fill={fill} emblem={emblem} back /></div>
-          </motion.div>
+        <motion.div style={{ scale, rotate, transformOrigin: "50% 42%" }} className="relative h-[62vmin] w-[56vmin] min-h-[300px] min-w-[270px]">
+          <div className="absolute inset-0"><Shirt src={COLORS[0].src} priority /></div>
+          <motion.div style={{ opacity: azul }} className="absolute inset-0"><Shirt src={COLORS[1].src} /></motion.div>
+          <motion.div style={{ opacity: nude }} className="absolute inset-0"><Shirt src={COLORS[2].src} /></motion.div>
         </motion.div>
 
         <Callout p={p} at={[0, 0.06, 0.14, 0.2]} eyebrow="01 — Essência">Feita para o dia a dia da sua fé.</Callout>
@@ -101,7 +82,7 @@ function Static() {
   return (
     <section className="bg-ink px-6 py-20 text-bone">
       <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-2">
-        <div className="mx-auto h-72 w-64"><ShirtFace fill="#080808" emblem="#C9A15A" /></div>
+        <div className="relative mx-auto h-80 w-72"><Shirt src={COLORS[0].src} /></div>
         <div>
           <p className="mb-3 text-[11px] uppercase tracking-[0.35em] text-gold">Identidade</p>
           <p className="font-serif text-4xl">Vista sua fé. <span className="text-gold">Expresse sua essência.</span></p>

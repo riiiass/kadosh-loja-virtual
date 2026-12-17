@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 
 export const SETTING_KEYS = [
-  "contactEmail", "whatsapp", "instagram", "legalName", "legalDocument", "legalAddress", "lowStockThreshold", "aboutText", "salesTargetMonthly",
+  "contactEmail", "whatsapp", "instagram", "legalName", "legalDocument", "legalAddress", "lowStockThreshold", "installmentsMax", "aboutText", "salesTargetMonthly",
   "policy_privacidade", "policy_trocas", "policy_termos", "policy_entrega", "policy_pagamentos",
 ] as const;
 export type SettingKey = (typeof SETTING_KEYS)[number];
@@ -21,6 +21,14 @@ export async function getSettings(): Promise<Record<SettingKey, string>> {
   } catch { /* banco indisponível: usa vazios */ }
   return out;
 }
+
+/** Parcelamento máximo no cartão, igual ao configurado na conta PagBank. null = não informado (o site não mostra número). */
+export const installmentsMax = (s: Record<SettingKey, string>) => {
+  const n = parseInt(s.installmentsMax, 10);
+  return Number.isInteger(n) && n >= 1 && n <= 24 ? n : null;
+};
+/** Texto do parcelamento (nunca promete "sem juros": o juro segue o padrão do PagBank). */
+export const installmentsLabel = (max: number | null) => (max && max > 1 ? `Parcele em até ${max}x no cartão` : "Parcele no cartão de crédito");
 
 export const lowStockThreshold = (s: Record<SettingKey, string>) => {
   const n = parseInt(s.lowStockThreshold, 10);

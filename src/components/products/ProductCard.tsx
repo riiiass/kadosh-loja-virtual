@@ -33,8 +33,8 @@ export function ProductCard({ slug, name, retailPriceCents, wholesalePriceCents,
         <Link href={`/produto/${slug}`} className="block h-full" aria-label={name}>
           {imageUrl ? (
             <>
-              <Image src={imageUrl} alt={name} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="object-cover transition duration-700 group-hover:scale-105" />
-              {secondImageUrl && <Image src={secondImageUrl} alt="" fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="object-cover opacity-0 transition duration-500 group-hover:opacity-100" />}
+              <Image src={imageUrl} alt={name} fill quality={90} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="object-cover transition duration-700 group-hover:scale-105" />
+              {secondImageUrl && <Image src={secondImageUrl} alt="" fill quality={90} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="object-cover opacity-0 transition duration-500 group-hover:opacity-100" />}
             </>
           ) : (
             <OfficialShirt color={color ?? "Preto"} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="transition duration-700 group-hover:scale-105" />
