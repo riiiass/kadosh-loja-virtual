@@ -164,7 +164,7 @@
 - `npm run catalogo:atualizar-fotos` (`scripts/atualizar-fotos-catalogo.ts`): troca no banco as fotos já importadas pelas novas, por produto e cor; não mexe em preço, estoque nem variações; pode rodar de novo
 - Arara: camisetas do catálogo aparecem **recortadas, sem fundo**, no cabide da própria foto, presas ao varão por um gancho (`public/img/arara`, `components/store/cutouts.ts`); peças novas sem recorte continuam com a foto e o cabide desenhado
 - Vitrine da home (`ScrollShowcase`): o desenho virou a **camiseta real sem fundo**, que aproxima na estampa e troca de cor (preta → azul → nude) enquanto as frases passam (`public/img/vitrine`)
-- Foto ilustrativa (produto sem foto) agora usa outra estampa, para não repetir "Jesus é a Luz do Mundo"
+- Vitrine usa a estampa "Ele Veio Para Salvar". Foto ilustrativa (produto sem foto) agora usa "Eu Sou", para não repetir "Jesus é a Luz do Mundo" (a DEMO, sem foto, mostrava essa)
 - Parcelamento: tirado o "6x sem juros" fixo. Novo campo **Configurações → Pagamento → Parcelamento máximo**: vazio = o checkout do PagBank usa o padrão da conta e a loja diz só "Parcele no cartão de crédito"; preenchido = limita o checkout e mostra "Parcele em até Nx no cartão". A loja não promete "sem juros"
 - Peças **Unissex** aparecem também em Masculino e Feminino (`categorySlugs` em `modules/products/queries.ts`)
 - Testes: `tests/unit/categories.test.ts`
