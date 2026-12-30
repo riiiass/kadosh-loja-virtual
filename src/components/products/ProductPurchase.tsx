@@ -18,9 +18,11 @@ type Props = {
   onColorChange?: (color: string) => void;
   /** parcelamento máximo do PagBank (configurações); null = não mostra número */
   installments?: number | null;
+  /** dias úteis de produção (estampa sob encomenda) */
+  productionDays?: number;
 };
 
-export function ProductPurchase({ productId, retailPriceCents, wholesalePriceCents, wholesaleMinQty, variants, hasSizeGuide = false, onColorChange, installments = null }: Props) {
+export function ProductPurchase({ productId, retailPriceCents, wholesalePriceCents, wholesaleMinQty, variants, hasSizeGuide = false, onColorChange, installments = null, productionDays = 0 }: Props) {
   const colors = useMemo(() => [...new Set(variants.map((v) => v.color))], [variants]);
   const sizes = useMemo(() => sortSizes([...new Set(variants.map((v) => v.size))]), [variants]);
   const find = (c: string, s: string) => variants.find((v) => v.color === c && v.size === s);
@@ -143,6 +145,9 @@ export function ProductPurchase({ productId, retailPriceCents, wholesalePriceCen
       <p className="mt-2 min-h-5 text-xs" role="status">
         {justAdded && <Link href="/carrinho" className="underline">Ver carrinho →</Link>}
       </p>
+      {productionDays > 0 && (
+        <p className="mt-1 text-xs text-ink/70">Estampa feita sob encomenda: produção em até <strong>{productionDays} {productionDays === 1 ? "dia útil" : "dias úteis"}</strong> após o pagamento, mais o prazo do frete.</p>
+      )}
 
       <ul className="mt-6 flex flex-wrap gap-5 border-t border-ink/10 pt-5 text-xs">
         <li className="flex items-center gap-2"><Truck size={16} className="text-gold" /> Entrega para todo o Brasil</li>

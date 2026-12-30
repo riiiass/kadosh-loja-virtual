@@ -1,0 +1,57 @@
+# Backup diário do banco (Neon) — cópia completa, CRIPTOGRAFADA, guardada 30 dias como artefato do GitHub.
+# O repositório é público: por isso o arquivo é cifrado (AES-256) com a senha BACKUP_PASSPHRASE antes de subir.
+# Segredos (GitHub → Settings → Secrets and variables → Actions):
+#   BACKUP_DATABASE_URL  conexão DIRETA do Neon (a mesma do DIRECT_URL, sem "-pooler")
+#   BACKUP_PASSPHRASE    senha longa só para os backups (guarde-a fora do GitHub!)
+# Restauração: docs/BACKUP.md
+name: Backup do banco
+on:
+  schedule:
+    - cron: "17 6 * * *" # todo dia às 03:17 (Fortaleza)
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency: { group: backup, cancel-in-progress: false }
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DB_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+      PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - name: Conferir segredos
+        run: |
+          if [ -z "$DB_URL" ] || [ -z "$PASSPHRASE" ]; then
+            echo "::error::Cadastre BACKUP_DATABASE_URL e BACKUP_PASSPHRASE em Settings → Secrets and variables → Actions (ver docs/BACKUP.md)."
+            exit 1
+          fi
+          if [ ${#PASSPHRASE} -lt 16 ]; then echo "::error::BACKUP_PASSPHRASE precisa ter pelo menos 16 caracteres."; exit 1; fi
+
+      - name: Instalar pg_dump 18 (mesma versão do Neon)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-common gnupg
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -qq postgresql-client-18
+          /usr/lib/postgresql/18/bin/pg_dump --version
+
+      - name: Gerar e criptografar o backup
+        run: |
+          set -euo pipefail
+          umask 077
+          STAMP=$(date -u +%Y-%m-%d)
+          echo "STAMP=$STAMP" >> "$GITHUB_ENV"
+          /usr/lib/postgresql/18/bin/pg_dump "$DB_URL" --format=custom --no-owner --no-privileges --file=kadosh.dump
+          gpg --batch --yes --pinentry-mode loopback --passphrase-fd 3 --symmetric --cipher-algo AES256 \
+              --output "kadosh-$STAMP.dump.gpg" kadosh.dump 3<<<"$PASSPHRASE"
+          rm -f kadosh.dump
+          ls -lh "kadosh-$STAMP.dump.gpg"
+
+      - name: Guardar (30 dias)
+        uses: actions/upload-artifact@v4
+        with:
+          name: kadosh-backup-${{ env.STAMP }}
+          path: kadosh-*.dump.gpg
+          retention-days: 30
+          if-no-files-found: error

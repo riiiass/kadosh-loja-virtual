@@ -7,6 +7,9 @@ import { NEXT_STATUS, STATUS_LABEL } from "@/lib/order-status";
 import { cancelPendingOrder } from "@/modules/orders/service";
 import { sendOrderShippedEmail } from "@/modules/notifications/orders";
 import { done, fail, type ActionState } from "@/lib/action-state";
+import { generateLabel, LabelError, refreshLabel, voidLabel } from "@/modules/shipping/labels";
+import { SuperFreteError } from "@/lib/integrations/superfrete/client";
+import { ConfigError } from "@/lib/env";
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 
@@ -52,3 +55,21 @@ export async function saveTrackingCode(_: ActionState, f: FormData): Promise<Act
   revalidatePath("/admin", "layout");
   return done("Código salvo.");
 }
+
+async function labelAction(f: FormData, run: (id: string, email: string) => Promise<string>): Promise<ActionState> {
+  const admin = await requireAdmin();
+  try {
+    const msg = await run(str(f, "orderId"), admin.email);
+    revalidatePath("/admin", "layout");
+    return done(msg);
+  } catch (e) {
+    if (e instanceof LabelError || e instanceof SuperFreteError) return fail(e.message);
+    if (e instanceof ConfigError) return fail("SuperFrete não configurada (SUPERFRETE_TOKEN / SHIPPING_CONTACT_EMAIL).");
+    console.error("[etiqueta]", e);
+    return fail("Não foi possível falar com a SuperFrete agora. Tente de novo em instantes.");
+  }
+}
+
+export async function generateLabelAction(_: ActionState, f: FormData) { return labelAction(f, (id) => generateLabel(id)); }
+export async function refreshLabelAction(_: ActionState, f: FormData) { return labelAction(f, (id) => refreshLabel(id)); }
+export async function cancelLabelAction(_: ActionState, f: FormData) { return labelAction(f, (id, email) => voidLabel(id, email)); }

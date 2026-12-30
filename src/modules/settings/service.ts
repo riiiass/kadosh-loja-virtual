@@ -1,7 +1,8 @@
 import { prisma } from "@/lib/prisma";
 
 export const SETTING_KEYS = [
-  "contactEmail", "whatsapp", "instagram", "legalName", "legalDocument", "legalAddress", "lowStockThreshold", "installmentsMax", "aboutText", "salesTargetMonthly",
+  "contactEmail", "whatsapp", "instagram", "legalName", "legalDocument", "legalAddress", "lowStockThreshold", "installmentsMax", "productionDays", "aboutText", "salesTargetMonthly",
+  "senderName", "senderStreet", "senderNumber", "senderComplement", "senderDistrict", "senderCity", "senderState",
   "policy_privacidade", "policy_trocas", "policy_termos", "policy_entrega", "policy_pagamentos",
 ] as const;
 export type SettingKey = (typeof SETTING_KEYS)[number];
@@ -33,4 +34,13 @@ export const installmentsLabel = (max: number | null) => (max && max > 1 ? `Parc
 export const lowStockThreshold = (s: Record<SettingKey, string>) => {
   const n = parseInt(s.lowStockThreshold, 10);
   return Number.isFinite(n) && n >= 0 ? n : 5;
+};
+
+/** Dias úteis para estampar sob encomenda (pedido da Bre: até 3). Vazio = 3. */
+export const DEFAULT_PRODUCTION_DAYS = 3;
+export const productionDays = (s: Record<string, string>) => {
+  const raw = (s.productionDays ?? "").trim();
+  if (raw === "") return DEFAULT_PRODUCTION_DAYS;
+  const n = parseInt(raw, 10);
+  return Number.isInteger(n) && n >= 0 && n <= 30 ? n : DEFAULT_PRODUCTION_DAYS;
 };

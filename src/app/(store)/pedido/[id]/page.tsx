@@ -44,6 +44,7 @@ export default async function OrderPage({ params, searchParams }: Props) {
         </ul>
         <dl className="mt-4 space-y-1 border-t border-ink/10 pt-4 text-sm">
           <div className="flex justify-between"><dt>Subtotal</dt><dd>{formatBRL(order.subtotalCents)}</dd></div>
+          {order.discountCents > 0 && <div className="flex justify-between"><dt>Cupom{order.couponCode ? ` ${order.couponCode}` : ""}</dt><dd>− {formatBRL(order.discountCents)}</dd></div>}
           <div className="flex justify-between"><dt>Frete</dt><dd>{formatBRL(order.shippingCents)}</dd></div>
           <div className="flex justify-between text-base font-semibold"><dt>Total</dt><dd>{formatBRL(order.totalCents)}</dd></div>
         </dl>

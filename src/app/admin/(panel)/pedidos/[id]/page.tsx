@@ -5,12 +5,15 @@ import { formatBRL } from "@/lib/utils";
 import { NEXT_STATUS, STATUS_LABEL } from "@/lib/order-status";
 import { ActionForm } from "@/components/admin/ActionForm";
 import { Card, PageHeader, StatusBadge, Table, btnGhost, dateTime, hint, input, labelCls, td, th } from "@/components/admin/ui";
-import { saveOrderNote, updateOrderStatus } from "@/modules/admin/order-actions";
+import { cancelLabelAction, generateLabelAction, refreshLabelAction, saveOrderNote, updateOrderStatus } from "@/modules/admin/order-actions";
+import { requireAdmin } from "@/lib/auth";
+import { LABEL_STATUSES } from "@/modules/shipping/labels";
 
 type Props = { params: Promise<{ id: string }> };
 export const metadata = { title: "Pedido" };
 
 export default async function OrderDetail({ params }: Props) {
+  await requireAdmin();
   const order = await prisma.order.findUnique({ where: { id: (await params).id }, include: { items: true, payments: { orderBy: { createdAt: "desc" } } } });
   if (!order) notFound();
   const a = order.address as { street: string; number: string; complement?: string; district: string; city: string; state: string; zip: string };
@@ -33,6 +36,25 @@ export default async function OrderDetail({ params }: Props) {
           <p className="text-sm">{a.street}, {a.number}{a.complement ? ` — ${a.complement}` : ""}<br />{a.district} · {a.city}/{a.state} · CEP {a.zip}</p>
           <p className="mt-2 text-sm text-adm-muted">{q.company} {q.name}{q.days ? ` · até ${q.days} dias úteis` : ""} · {formatBRL(order.shippingCents)}</p>
           {order.trackingCode && <p className="mt-2 text-sm">Rastreamento: <strong>{order.trackingCode}</strong></p>}
+          <div className="mt-4 border-t border-adm-line/10 pt-4">
+            <p className="mb-2 text-xs uppercase tracking-widest text-adm-muted">Etiqueta SuperFrete</p>
+            {order.labelId ? (
+              <>
+                <p className="text-sm">Situação: <strong>{order.labelStatus === "released" ? "paga, pronta para postar" : order.labelStatus === "pending" ? "criada, aguardando pagamento" : order.labelStatus ?? "—"}</strong></p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {order.labelStatus === "pending" && <ActionForm action={generateLabelAction} submit="Pagar etiqueta"><input type="hidden" name="orderId" value={order.id} /></ActionForm>}
+                  {order.labelStatus !== "pending" && <a href={`/api/admin/orders/${order.id}/label`} target="_blank" rel="noopener" className={btnGhost}>Imprimir etiqueta</a>}
+                  <ActionForm action={refreshLabelAction} submit="Atualizar rastreio" variant="ghost"><input type="hidden" name="orderId" value={order.id} /></ActionForm>
+                  {order.status !== "SHIPPED" && order.status !== "DELIVERED" && <ActionForm action={cancelLabelAction} submit="Cancelar etiqueta" variant="danger" confirm="Cancelar a etiqueta? Só funciona antes de postar; o valor volta para a carteira SuperFrete."><input type="hidden" name="orderId" value={order.id} /></ActionForm>}
+                </div>
+              </>
+            ) : (LABEL_STATUSES as readonly string[]).includes(order.status) ? (
+              <>
+                <ActionForm action={generateLabelAction} submit="Gerar etiqueta" confirm="Gerar e pagar a etiqueta com o saldo da carteira SuperFrete?"><input type="hidden" name="orderId" value={order.id} /></ActionForm>
+                <p className={`${hint} mt-2`}>Usa a transportadora que a cliente escolheu e paga com o saldo da sua carteira SuperFrete. O rastreio é salvo sozinho; o e-mail para a cliente sai quando você marcar “Enviado”.</p>
+              </>
+            ) : <p className={hint}>Disponível depois que o pedido for pago.</p>}
+          </div>
         </Card>
       </div>
 
@@ -47,6 +69,7 @@ export default async function OrderDetail({ params }: Props) {
         </Table>
         <dl className="ml-auto mt-4 max-w-xs space-y-1 text-sm">
           <div className="flex justify-between"><dt>Subtotal</dt><dd>{formatBRL(order.subtotalCents)}</dd></div>
+          {order.discountCents > 0 && <div className="flex justify-between"><dt>Cupom{order.couponCode ? ` ${order.couponCode}` : ""}</dt><dd>− {formatBRL(order.discountCents)}</dd></div>}
           <div className="flex justify-between"><dt>Frete</dt><dd>{formatBRL(order.shippingCents)}</dd></div>
           <div className="flex justify-between border-t border-adm-line/10 pt-1 text-base font-semibold"><dt>Total</dt><dd>{formatBRL(order.totalCents)}</dd></div>
         </dl>

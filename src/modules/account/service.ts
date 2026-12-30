@@ -1,5 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
 import { prisma } from "@/lib/prisma";
+import { deleteMedia } from "@/lib/storage";
 import { hashPassword, verifyPassword } from "@/lib/password";
 import type { AddressInput } from "./validation";
 
@@ -91,10 +92,13 @@ export async function deleteCustomer(userId: string, password: string) {
   const user = await prisma.user.findUniqueOrThrow({ where: { id: userId } });
   if (user.role !== "CUSTOMER") throw new AccountError("Conta inválida.");
   if (!(await verifyPassword(password, user.passwordHash))) throw new AccountError("Senha incorreta.");
+  // fotos das avaliações saem junto (as avaliações são apagadas em cascata com a conta)
+  const photos = (await prisma.review.findMany({ where: { userId, mediaId: { not: null } }, select: { mediaId: true } })).map((r) => r.mediaId);
   await prisma.$transaction([
     prisma.order.updateMany({ where: { userId }, data: { userId: null } }),
     prisma.user.delete({ where: { id: userId } }),
   ]);
+  await deleteMedia(photos).catch((e) => console.error("[conta] apagar fotos de avaliações", e));
 }
 
 export const listCustomerOrders = (userId: string) =>
