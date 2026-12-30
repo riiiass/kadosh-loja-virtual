@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { formatBRL } from "@/lib/utils";
 import { OfficialShirt } from "@/components/ui/OfficialShirt";
 import type { Badge } from "@/modules/products/badges";
+import { cutoutFor } from "./cutouts";
 
 export type RackItem = {
   slug: string; name: string; retailPriceCents: number; wholesalePriceCents: number; wholesaleMinQty: number;
@@ -14,7 +15,16 @@ export type RackItem = {
 
 const TAG: Record<Badge["kind"], string> = { new: "bg-ink text-gold", last: "bg-gold text-ink", soldout: "bg-bone text-ink/60 border border-ink/15" };
 
-/** Cabide desenhado (gancho + ombros). */
+/** Gancho de metal que liga o cabide da foto ao varão. */
+function Hook() {
+  return (
+    <svg viewBox="0 0 24 30" className="relative z-10 mx-auto -mb-1 h-7 w-6 text-[#8d8577]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
+      <path d="M12 30V20c0-3 1.5-4 3.4-5.2C17.4 13.6 18.5 12 18.5 9.5 18.5 5.9 15.6 3 12 3S5.5 5.9 5.5 9.5" />
+    </svg>
+  );
+}
+
+/** Cabide desenhado (gancho + ombros), para peças sem recorte. */
 function Hanger() {
   return (
     <svg viewBox="0 0 120 46" className="relative z-10 mx-auto -mb-3 w-28 text-bronze" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -26,7 +36,7 @@ function Hanger() {
 
 /**
  * Arara de roupas: as peças mais recentes penduradas num varão, com selos reais (Novo, Últimas unidades, Esgotado).
- * Sem foto, a peça aparece desenhada na cor da variação.
+ * Camisetas do catálogo aparecem recortadas (sem fundo) no cabide da própria foto; as demais, na foto com cabide desenhado.
  */
 export function ProductRack({ items }: { items: RackItem[] }) {
   const scroller = useRef<HTMLDivElement>(null);
@@ -52,13 +62,20 @@ export function ProductRack({ items }: { items: RackItem[] }) {
         <ul className="relative inline-flex min-w-full gap-6 px-[max(1rem,calc((100vw-80rem)/2+2rem))] pt-2">
           {/* varão */}
           <li aria-hidden className="pointer-events-none absolute inset-x-0 top-[9px] h-2 rounded-full bg-gradient-to-b from-[#d9d2c4] via-[#a59a86] to-[#6f665a] shadow-[0_3px_6px_rgba(0,0,0,.18)]" />
-          {items.map((p, i) => (
+          {items.map((p, i) => {
+            const cut = cutoutFor(p.slug, p.color, i);
+            return (
             <li key={p.slug} className="rack-item relative w-[190px] shrink-0 snap-center md:w-[230px]" onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}>
-              <Hanger />
+              {cut ? <Hook /> : <Hanger />}
               <Link href={`/produto/${p.slug}`} aria-label={`${p.name}, ${formatBRL(p.retailPriceCents)}`} className="rack-garment relative block origin-top">
-                {p.imageUrl ? (
+                {cut ? (
+                  // só a peça, sem fundo, pendurada no cabide da própria foto
+                  <span className="relative block aspect-[5/6]">
+                    <Image src={cut} alt="" fill sizes="(max-width: 768px) 190px, 230px" quality={90} className="object-contain object-top drop-shadow-[0_22px_18px_rgba(8,8,8,.28)]" />
+                  </span>
+                ) : p.imageUrl ? (
                   <span className="relative block aspect-[4/5] overflow-hidden rounded-t-[40%_12%] bg-white shadow-[0_18px_30px_-12px_rgba(8,8,8,.35)]">
-                    <Image src={p.imageUrl} alt="" fill sizes="230px" className="object-cover" />
+                    <Image src={p.imageUrl} alt="" fill sizes="230px" quality={90} className="object-cover" />
                   </span>
                 ) : (
                   <span className="relative block aspect-[4/5] overflow-hidden rounded-t-[40%_12%] bg-white shadow-[0_18px_30px_-12px_rgba(8,8,8,.35)]">
@@ -71,7 +88,8 @@ export function ProductRack({ items }: { items: RackItem[] }) {
               </Link>
               <p className={`mt-4 text-center text-sm transition ${i === active ? "text-ink" : "text-ink/50"}`}>{p.name}</p>
             </li>
-          ))}
+            );
+          })}
         </ul>
       </div>
 

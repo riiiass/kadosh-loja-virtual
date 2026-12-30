@@ -29,6 +29,9 @@ export default async function SettingsPage() {
         <Card title="Meta de vendas">
           <label className={`${labelCls} max-w-xs`}>Meta de faturamento mensal (R$)<input name="salesTargetMonthly" inputMode="decimal" defaultValue={s.salesTargetMonthly} className={input} placeholder="10.000,00" /><span className={hint}>Aparece no painel com o percentual alcançado no mês.</span></label>
         </Card>
+        <Card title="Pagamento">
+          <label className={`${labelCls} max-w-xs`}>Parcelamento máximo no cartão<input name="installmentsMax" type="number" min={1} max={24} defaultValue={s.installmentsMax} className={input} placeholder="ex.: 12" /><span className={hint}>Coloque o mesmo número de parcelas que a sua conta PagBank permite. Em branco, o site mostra só “Parcele no cartão de crédito” e o PagBank usa o padrão da conta. Juros seguem o PagBank.</span></label>
+        </Card>
         <Card title="Estoque">
           <label className={`${labelCls} max-w-xs`}>Avisar estoque baixo a partir de (un.)<input name="lowStockThreshold" type="number" min={0} defaultValue={s.lowStockThreshold || 5} className={input} /></label>
         </Card>

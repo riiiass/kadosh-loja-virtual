@@ -136,7 +136,7 @@ Os modelos já estão prontos, com a identidade da marca: pedido recebido, pagam
 
 Só depois que a compra de teste do passo 3 der certo:
 1. **PagBank:** na sua conta PagBank (vendedor), gere o **token de produção** e cole em `PAGBANK_TOKEN`; mude `PAGBANK_ENV` para `production`.
-   - O site anuncia **"6x sem juros"**. Para isso ser verdade, ative o **parcelamento sem juros** (assumido pela loja) nas configurações da sua conta PagBank. Se não quiser assumir os juros, me avise e eu troco o texto do site.
+   - **Parcelamento:** o site não promete "sem juros"; vale o padrão da sua conta PagBank. Veja no app do PagBank em quantas vezes o cartão pode ser parcelado e coloque esse número no painel → **Configurações → Pagamento → Parcelamento máximo**. O site passa a mostrar "Parcele em até Nx no cartão".
 2. **SuperFrete:** na conta de produção (https://web.superfrete.com), gere o token, cole em `SUPERFRETE_TOKEN` e mude `SUPERFRETE_ENV` para `production`. Ligue no painel da SuperFrete as transportadoras que quer oferecer e coloque saldo para as etiquetas.
 3. **Trigger deploy.** Faça uma compra real de valor baixo e, depois, cancele ou estorne pelo PagBank.
 

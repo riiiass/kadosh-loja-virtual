@@ -18,7 +18,7 @@ export function officialShirtSrc(color: string) {
 export function OfficialShirt({ color, sizes, label = true, className = "" }: { color: string; sizes: string; label?: boolean; className?: string }) {
   return (
     <>
-      <Image src={officialShirtSrc(color)} alt="Foto ilustrativa de camiseta KADOSH" fill sizes={sizes} className={`object-cover ${className}`} />
+      <Image src={officialShirtSrc(color)} alt="Foto ilustrativa de camiseta KADOSH" fill quality={90} sizes={sizes} className={`object-cover ${className}`} />
       {label && <span className="absolute bottom-2 left-2 bg-white/90 px-2 py-0.5 text-[9px] uppercase tracking-widest text-bronze">Foto ilustrativa</span>}
     </>
   );

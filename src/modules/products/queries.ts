@@ -43,6 +43,12 @@ export async function getRackProducts(limit = 10, lowStock = 5) {
   }
 }
 
+/** Peças unissex aparecem também em Masculino e Feminino (pedido da Bre). */
+export const UNISEX_SLUG = "unissex";
+export function categorySlugs(slug: string): string[] {
+  return slug === "masculino" || slug === "feminino" ? [slug, UNISEX_SLUG] : [slug];
+}
+
 export async function listProducts(f: CatalogFilters) {
   const variantFilter = {
     active: true,
@@ -53,7 +59,7 @@ export async function listProducts(f: CatalogFilters) {
     where: {
       published: true,
       archived: false,
-      ...(f.categoria ? { category: { slug: f.categoria } } : {}),
+      ...(f.categoria ? { category: { slug: { in: categorySlugs(f.categoria) } } } : {}),
       ...(f.busca ? { OR: [{ name: { contains: f.busca, mode: "insensitive" as const } }, { description: { contains: f.busca, mode: "insensitive" as const } }] } : {}),
       ...(f.minCents !== undefined || f.maxCents !== undefined
         ? { retailPriceCents: { ...(f.minCents !== undefined ? { gte: f.minCents } : {}), ...(f.maxCents !== undefined ? { lte: f.maxCents } : {}) } }

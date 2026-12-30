@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { priceCartFromDb } from "@/modules/cart/service";
 import { getShippingOptions } from "@/modules/shipping/service";
 import { createCheckout } from "@/lib/integrations/pagbank/client";
+import { getSettings, installmentsMax } from "@/modules/settings/service";
 import type { CheckoutInput } from "@/lib/validations/checkout";
 import { OrderError } from "./errors";
 import { sendOrderReceivedEmail } from "@/modules/notifications/orders";
@@ -77,6 +78,7 @@ export async function startPayment(order: Awaited<ReturnType<typeof createOrder>
       items: order.items.map((i) => ({ id: i.sku || i.variantId, name: `${i.productName} — ${i.color} ${i.size}`, quantity: i.quantity, unitPriceCents: i.unitPriceCents })),
       shippingCents: order.shippingCents,
       expiresAt: order.expiresAt!,
+      installmentsLimit: installmentsMax(await getSettings()),
     });
     await prisma.payment.updateMany({ where: { orderId: order.id, externalId: null }, data: { provider: "pagbank", preferenceId: checkout.id, checkoutUrl: checkout.payUrl } });
     await sendOrderReceivedEmail(order, checkout.payUrl).catch((e) => console.error("[email pedido recebido]", e));

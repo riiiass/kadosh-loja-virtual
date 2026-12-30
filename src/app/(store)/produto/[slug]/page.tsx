@@ -6,7 +6,7 @@ import { ProductCard } from "@/components/products/ProductCard";
 import { getProductBySlug, getRelatedProducts } from "@/modules/products/queries";
 import { productBadges } from "@/modules/products/badges";
 import { toCardVariants } from "@/modules/products/mappers";
-import { getSettings, lowStockThreshold } from "@/modules/settings/service";
+import { getSettings, installmentsMax, lowStockThreshold } from "@/modules/settings/service";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
@@ -55,6 +55,7 @@ export default async function ProductPage({ params }: Props) {
           wholesaleMinQty: product.wholesaleMinQty,
           variants: product.variants.map((v) => ({ id: v.id, color: v.color, size: v.size, available: Math.max(0, v.stock - v.reserved) })),
           hasSizeGuide: !!product.sizeGuide,
+          installments: installmentsMax(settings),
         }}
       />
 

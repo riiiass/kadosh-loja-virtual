@@ -43,7 +43,7 @@ export function ProductGallery({ images, name, fallbackColor }: { images: { url:
         </ul>
       )}
       <div className="relative aspect-[4/5] flex-1 overflow-hidden rounded-sm bg-[#EFEAE0]">
-        <Image key={active} src={images[active].url} alt={name} fill priority sizes="(max-width: 1024px) 100vw, 560px" className="animate-[fade_.4s_ease] object-cover" />
+        <Image key={active} src={images[active].url} alt={name} fill priority quality={90} sizes="(max-width: 1024px) 100vw, 560px" className="animate-[fade_.4s_ease] object-cover" />
         <button onClick={() => setZoom(true)} aria-label="Ampliar foto" className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink shadow-md transition hover:scale-110">
           <ZoomIn size={18} />
         </button>
@@ -52,7 +52,7 @@ export function ProductGallery({ images, name, fallbackColor }: { images: { url:
       {zoom && (
         <div role="dialog" aria-modal="true" aria-label={`${name}, foto ampliada`} className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/95 p-4" onClick={() => setZoom(false)}>
           <button onClick={() => setZoom(false)} aria-label="Fechar" autoFocus className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-bone hover:bg-white/20"><X size={20} /></button>
-          <div className="relative h-[90vh] w-full max-w-3xl"><Image src={images[active].url} alt={name} fill sizes="100vw" className="object-contain" /></div>
+          <div className="relative h-[90vh] w-full max-w-3xl"><Image src={images[active].url} alt={name} fill quality={90} sizes="100vw" className="object-contain" /></div>
         </div>
       )}
     </div>
