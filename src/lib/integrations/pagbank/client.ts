@@ -9,6 +9,8 @@ type CheckoutInput = {
   customer: { name: string; email: string; cpf: string; phone: string };
   items: { id: string; name: string; quantity: number; unitPriceCents: number }[];
   shippingCents: number;
+  /** desconto do cupom (centavos), sobre os produtos */
+  discountCents?: number;
   expiresAt: Date;
   /** limite de parcelas configurado no painel; vazio = padrão da conta PagBank */
   installmentsLimit?: number | null;
@@ -27,6 +29,7 @@ export async function createCheckout(i: CheckoutInput): Promise<{ id: string; pa
     customer: { name: i.customer.name, email: i.customer.email, tax_id: i.customer.cpf, phone: toPagBankPhone(i.customer.phone) },
     items: i.items.map((it) => ({ reference_id: it.id, name: it.name.slice(0, 100), quantity: it.quantity, unit_amount: it.unitPriceCents })),
     shipping: { type: "FIXED", amount: i.shippingCents },
+    ...(i.discountCents && i.discountCents > 0 ? { discount_amount: i.discountCents } : {}),
     payment_methods: [{ type: "PIX" }, { type: "CREDIT_CARD" }],
     ...(i.installmentsLimit ? { payment_methods_configs: [{ type: "CREDIT_CARD", config_options: [{ option: "INSTALLMENTS_LIMIT", value: String(i.installmentsLimit) }] }] } : {}),
     soft_descriptor: "KADOSH",

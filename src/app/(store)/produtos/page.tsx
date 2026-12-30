@@ -29,7 +29,15 @@ const TITLES: Record<string, string> = { masculino: "Coleção Masculina", femin
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const f = parseCatalogParams(await searchParams);
-  return { title: (f.categoria && TITLES[f.categoria]) || "Produtos" };
+  const title = (f.categoria && TITLES[f.categoria]) || "Produtos";
+  // filtros de cor/tamanho/preço geram muitas combinações: o Google indexa só a categoria
+  const filtered = f.tamanho.length > 0 || Object.keys(await searchParams).some((k) => k !== "categoria");
+  return {
+    title,
+    description: `${title} KADOSH: camisetas cristãs no varejo e no atacado, com entrega para todo o Brasil.`,
+    alternates: { canonical: f.categoria ? `/produtos?categoria=${f.categoria}` : "/produtos" },
+    ...(filtered ? { robots: { index: false, follow: true } } : {}),
+  };
 }
 
 export default async function CatalogPage({ searchParams }: Props) {

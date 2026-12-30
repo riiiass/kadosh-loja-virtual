@@ -31,6 +31,19 @@ export default async function SettingsPage() {
         </Card>
         <Card title="Pagamento">
           <label className={`${labelCls} max-w-xs`}>Parcelamento máximo no cartão<input name="installmentsMax" type="number" min={1} max={24} defaultValue={s.installmentsMax} className={input} placeholder="ex.: 12" /><span className={hint}>Coloque o mesmo número de parcelas que a sua conta PagBank permite. Em branco, o site mostra só “Parcele no cartão de crédito” e o PagBank usa o padrão da conta. Juros seguem o PagBank.</span></label>
+          <label className={`${labelCls} max-w-xs`}>Prazo de produção (dias úteis)<input name="productionDays" type="number" min={0} max={30} defaultValue={s.productionDays} className={input} placeholder="3" /><span className={hint}>Tempo para estampar depois do pagamento. Aparece na página do produto e é somado ao prazo do frete. Em branco = 3.</span></label>
+        </Card>
+        <Card title="Remetente da etiqueta (SuperFrete)">
+          <p className={`${hint} mb-4`}>Endereço de onde as encomendas saem. Usado para gerar a etiqueta pelo painel. O CEP de origem é o da variável SHIPPING_ORIGIN_ZIP (o mesmo do cálculo de frete).</p>
+          <div className="grid gap-4 sm:grid-cols-3">
+            <label className={`${labelCls} sm:col-span-3`}>Nome do remetente (nome e sobrenome)<input name="senderName" defaultValue={s.senderName} className={input} placeholder="ex.: Loja KADOSH" /><span className={hint}>A SuperFrete pede pelo menos duas palavras.</span></label>
+            <label className={`${labelCls} sm:col-span-2`}>Rua<input name="senderStreet" defaultValue={s.senderStreet} className={input} /></label>
+            <label className={labelCls}>Número<input name="senderNumber" defaultValue={s.senderNumber} className={input} /></label>
+            <label className={labelCls}>Complemento<input name="senderComplement" defaultValue={s.senderComplement} className={input} /></label>
+            <label className={labelCls}>Bairro<input name="senderDistrict" defaultValue={s.senderDistrict} className={input} /></label>
+            <label className={labelCls}>Cidade<input name="senderCity" defaultValue={s.senderCity} className={input} /></label>
+            <label className={labelCls}>UF<input name="senderState" maxLength={2} defaultValue={s.senderState} className={`${input} uppercase`} placeholder="CE" /></label>
+          </div>
         </Card>
         <Card title="Estoque">
           <label className={`${labelCls} max-w-xs`}>Avisar estoque baixo a partir de (un.)<input name="lowStockThreshold" type="number" min={0} defaultValue={s.lowStockThreshold || 5} className={input} /></label>

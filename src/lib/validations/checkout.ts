@@ -26,6 +26,7 @@ export const checkoutSchema = z.object({
   }),
   /** só para quem está logada: guarda o endereço em Minha conta */
   saveAddress: z.boolean().optional(),
+  couponCode: z.string().trim().max(40).optional(),
 });
 export type CheckoutInput = z.infer<typeof checkoutSchema>;
 

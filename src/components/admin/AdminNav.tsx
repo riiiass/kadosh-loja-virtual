@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Boxes, Image as ImageIcon, LayoutDashboard, Mail, Scissors, Settings, Shirt, ShoppingBag, Tags, Users } from "lucide-react";
+import { Boxes, Image as ImageIcon, LayoutDashboard, Mail, Scissors, Settings, Shirt, ShoppingBag, Star, Tags, Ticket, Users } from "lucide-react";
 
 const items = [
   { href: "/admin", label: "Painel", icon: LayoutDashboard, exact: true },
@@ -10,6 +10,8 @@ const items = [
   { href: "/admin/categorias", label: "Categorias", icon: Tags },
   { href: "/admin/estoque", label: "Estoque", icon: Boxes },
   { href: "/admin/banners", label: "Banners", icon: ImageIcon },
+  { href: "/admin/cupons", label: "Cupons", icon: Ticket },
+  { href: "/admin/avaliacoes", label: "Avaliações", icon: Star },
   { href: "/admin/clientes", label: "Clientes", icon: Users },
   { href: "/admin/funcionarios", label: "Funcionários", icon: Scissors },
   { href: "/admin/mensagens", label: "Mensagens", icon: Mail },

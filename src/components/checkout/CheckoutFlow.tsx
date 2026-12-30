@@ -8,7 +8,7 @@ import { maskCep, maskCpf, maskPhone, onlyDigits } from "@/lib/format";
 import { isValidCpf } from "@/lib/validations/cpf";
 import type { CartView } from "@/modules/cart/types";
 
-type Option = { id: number; name: string; company: string; priceCents: number; days: number };
+type Option = { id: number; name: string; company: string; priceCents: number; days: number; productionDays?: number };
 const STEPS = ["Seus dados", "Entrega", "Pagamento"];
 const field = "w-full border border-ink/25 bg-white px-3 py-2.5 text-sm";
 
@@ -29,17 +29,27 @@ export function CheckoutFlow({ prefill }: { prefill?: CheckoutPrefill }) {
   const [cpfError, setCpfError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  // cupom: o navegador só guarda o código; o desconto vem do servidor
+  const [couponInput, setCouponInput] = useState("");
+  const [couponCode, setCouponCode] = useState("");
+  const [coupon, setCoupon] = useState<{ code: string; discountCents: number } | null>(null);
+  const [couponError, setCouponError] = useState("");
   const set = (k: keyof typeof f, v: string) => setF((p) => ({ ...p, [k]: v }));
 
   // resumo com preços do servidor
   useEffect(() => {
     if (!ready || items.length === 0) return;
     const ctrl = new AbortController();
-    fetch("/api/cart/price", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items }), signal: ctrl.signal })
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then(setView).catch(() => {});
+    fetch("/api/cart/price", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items, couponCode: couponCode || undefined }), signal: ctrl.signal })
+      .then(async (r) => { const d = await r.json(); if (!r.ok) throw new Error(d.error); return d; })
+      .then((d) => {
+        setView(d);
+        setCoupon(d.coupon ?? null);
+        setCouponError(couponCode && !d.coupon ? d.couponError || "Cupom inválido." : "");
+      })
+      .catch((e: Error) => { if (e.name !== "AbortError" && couponCode) setCouponError(e.message || "Não foi possível conferir o cupom."); });
     return () => ctrl.abort();
-  }, [items, ready]);
+  }, [items, ready, couponCode]);
 
   // CEP → endereço (ViaCEP) e cotação de frete
   useEffect(() => {
@@ -78,7 +88,8 @@ export function CheckoutFlow({ prefill }: { prefill?: CheckoutPrefill }) {
   }
 
   const shipping = options.find((o) => o.id === chosen);
-  const total = (view?.subtotalCents ?? 0) + (shipping?.priceCents ?? 0);
+  const discount = coupon?.discountCents ?? 0;
+  const total = (view?.subtotalCents ?? 0) - discount + (shipping?.priceCents ?? 0);
 
   const next1 = (e: React.FormEvent) => {
     e.preventDefault();
@@ -98,6 +109,7 @@ export function CheckoutFlow({ prefill }: { prefill?: CheckoutPrefill }) {
           customer: { name: f.name, email: f.email, phone: f.phone, cpf: f.cpf },
           address: { zip: f.zip, state: f.state, city: f.city, district: f.district, street: f.street, number: f.number, complement: f.complement || undefined },
           saveAddress: prefill ? saveAddr : undefined,
+          couponCode: coupon?.code,
         }),
       });
       const data = await res.json();
@@ -166,7 +178,7 @@ export function CheckoutFlow({ prefill }: { prefill?: CheckoutPrefill }) {
                 {options.map((o) => (
                   <label key={o.id} className={`flex cursor-pointer items-center justify-between gap-3 border p-3 text-sm transition ${chosen === o.id ? "border-gold bg-bone" : "border-ink/20 hover:border-ink/50"}`}>
                     <span className="flex items-center gap-3"><input type="radio" name="frete" required checked={chosen === o.id} onChange={() => setChosen(o.id)} />
-                      <span>{o.company} {o.name}<span className="block text-xs text-bronze">{o.days > 0 ? `até ${o.days} dias úteis` : "prazo a confirmar"}</span></span></span>
+                      <span>{o.company} {o.name}<span className="block text-xs text-bronze">{o.days > 0 ? `até ${o.days} dias úteis${o.productionDays ? ` (inclui até ${o.productionDays} de produção)` : ""}` : "prazo a confirmar"}</span></span></span>
                     <strong>{formatBRL(o.priceCents)}</strong>
                   </label>
                 ))}
@@ -211,9 +223,23 @@ export function CheckoutFlow({ prefill }: { prefill?: CheckoutPrefill }) {
             <dl className="space-y-2 border-t border-ink/10 pt-4 text-sm">
               <div className="flex justify-between"><dt>Subtotal</dt><dd>{formatBRL(view.subtotalCents)}</dd></div>
               {view.savingsCents > 0 && <div className="flex justify-between text-bronze"><dt>Economia no atacado</dt><dd>− {formatBRL(view.savingsCents)}</dd></div>}
+              {coupon && <div className="flex justify-between text-bronze"><dt>Cupom {coupon.code}</dt><dd>− {formatBRL(coupon.discountCents)}</dd></div>}
               <div className="flex justify-between"><dt>Frete</dt><dd>{shipping ? formatBRL(shipping.priceCents) : "a calcular"}</dd></div>
             </dl>
             <div className="mt-4 flex justify-between border-t border-ink/10 pt-4 text-lg font-semibold"><span>Total</span><span>{formatBRL(total)}</span></div>
+            <form className="mt-4 border-t border-ink/10 pt-4" onSubmit={(e) => { e.preventDefault(); setCouponCode(couponInput.trim()); }}>
+              <label htmlFor="cupom" className="text-xs uppercase tracking-widest text-bronze">Cupom de desconto</label>
+              {coupon ? (
+                <p className="mt-2 flex items-center justify-between text-sm"><span><Check size={14} className="mr-1 inline text-gold" />{coupon.code} aplicado</span>
+                  <button type="button" className="text-xs underline" onClick={() => { setCouponCode(""); setCouponInput(""); setCoupon(null); }}>remover</button></p>
+              ) : (
+                <div className="mt-2 flex gap-2">
+                  <input id="cupom" value={couponInput} onChange={(e) => setCouponInput(e.target.value.toUpperCase())} maxLength={40} autoComplete="off" className="w-full border border-ink/20 px-3 py-2 text-sm uppercase" placeholder="CÓDIGO" aria-describedby="cupom-msg" />
+                  <button type="submit" className="btn-outline px-4 py-2 text-xs" disabled={!couponInput.trim()}>Aplicar</button>
+                </div>
+              )}
+              <p id="cupom-msg" role="status" className="mt-1 min-h-4 text-xs text-red-700">{couponError}</p>
+            </form>
           </>
         ) : <div className="h-24 animate-pulse bg-bone" />}
         <Link href="/carrinho" className="mt-4 block text-center text-xs underline">Editar carrinho</Link>

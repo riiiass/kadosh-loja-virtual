@@ -6,6 +6,7 @@ import { getSettings, installmentsMax } from "@/modules/settings/service";
 import type { CheckoutInput } from "@/lib/validations/checkout";
 import { OrderError } from "./errors";
 import { sendOrderReceivedEmail } from "@/modules/notifications/orders";
+import { checkCoupon } from "@/modules/coupons/service";
 
 export const RESERVATION_MINUTES = 30;
 
@@ -23,7 +24,15 @@ export async function createOrder(input: CheckoutInput, opts: { userId?: string 
   const shipping = options.find((o) => o.id === input.shippingServiceId);
   if (!shipping) throw new OrderError("SHIPPING", "A opção de entrega escolhida não está mais disponível. Escolha novamente.");
 
-  const totalCents = view.subtotalCents + shipping.priceCents;
+  // cupom: validado de novo aqui, com o e-mail da compra (primeira compra / uso único)
+  let coupon: { id: string; code: string; discountCents: number } | null = null;
+  if (input.couponCode?.trim()) {
+    const r = await checkCoupon(input.couponCode, view.subtotalCents, input.customer.email);
+    if (!r.ok) throw new OrderError("COUPON", r.reason);
+    coupon = { id: r.id, code: r.code, discountCents: r.discountCents };
+  }
+  const discountCents = coupon?.discountCents ?? 0;
+  const totalCents = view.subtotalCents - discountCents + shipping.priceCents;
   const expiresAt = new Date(Date.now() + RESERVATION_MINUTES * 60_000);
 
   return prisma.$transaction(async (tx) => {
@@ -34,13 +43,22 @@ export async function createOrder(input: CheckoutInput, opts: { userId?: string 
         WHERE "id" = ${l.variantId} AND "active" = true AND ("stock" - "reserved") >= ${l.quantity}`;
       if (affected === 0) throw new OrderError("STOCK", `Estoque insuficiente para ${l.name} (${l.color}, ${l.size}).`);
     }
+    if (coupon) {
+      // uso do cupom reservado junto com o estoque (volta se o pedido for cancelado ou expirar)
+      const used = await tx.$executeRaw`
+        UPDATE "Coupon" SET "usedCount" = "usedCount" + 1
+        WHERE "id" = ${coupon.id} AND "active" = true AND ("maxUses" IS NULL OR "usedCount" < "maxUses")`;
+      if (used === 0) throw new OrderError("COUPON", "Este cupom acabou de atingir o limite de usos.");
+    }
 
     const order = await tx.order.create({
       data: {
         status: "PENDING_PAYMENT",
         userId: opts.userId ?? null,
         subtotalCents: view.subtotalCents,
-        discountCents: 0,
+        discountCents,
+        couponId: coupon?.id ?? null,
+        couponCode: coupon?.code ?? null,
         shippingCents: shipping.priceCents,
         totalCents,
         customerName: input.customer.name,
@@ -77,6 +95,7 @@ export async function startPayment(order: Awaited<ReturnType<typeof createOrder>
       customer: { name: order.customerName, email: order.customerEmail, cpf: order.customerCpf ?? "", phone: order.customerPhone },
       items: order.items.map((i) => ({ id: i.sku || i.variantId, name: `${i.productName} — ${i.color} ${i.size}`, quantity: i.quantity, unitPriceCents: i.unitPriceCents })),
       shippingCents: order.shippingCents,
+      discountCents: order.discountCents,
       expiresAt: order.expiresAt!,
       installmentsLimit: installmentsMax(await getSettings()),
     });
@@ -95,6 +114,8 @@ export async function cancelPendingOrder(orderId: string, reason: string): Promi
     const claimed = await tx.order.updateMany({ where: { id: orderId, status: "PENDING_PAYMENT" }, data: { status: "CANCELLED" } });
     if (claimed.count === 0) return false;
     const items = await tx.orderItem.findMany({ where: { orderId } });
+    const o = await tx.order.findUnique({ where: { id: orderId }, select: { couponId: true } });
+    if (o?.couponId) await tx.$executeRaw`UPDATE "Coupon" SET "usedCount" = GREATEST("usedCount" - 1, 0) WHERE "id" = ${o.couponId}`;
     for (const it of items) {
       await tx.$executeRaw`UPDATE "ProductVariant" SET "reserved" = GREATEST("reserved" - ${it.quantity}, 0) WHERE "id" = ${it.variantId}`;
       await tx.stockMovement.create({ data: { variantId: it.variantId, type: "RELEASE", quantity: it.quantity, orderId, reason } });

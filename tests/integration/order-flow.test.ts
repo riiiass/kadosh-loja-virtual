@@ -92,4 +92,31 @@ describe.skipIf(!url)("fluxo de pedido (banco de teste)", async () => {
     expect((await prisma.order.findUniqueOrThrow({ where: { id: order.id } })).status).toBe("CANCELLED");
     expect(await stock(variants[1].id)).toEqual(before);
   });
+
+  it("cupom: desconto no total, limite de usos e uso devolvido quando o pedido expira", async () => {
+    const code = `IT${Date.now()}`.slice(0, 30);
+    const c = await prisma.coupon.create({ data: { code, type: "PERCENT", value: 10, maxUses: 1 } });
+    const order = await createOrder({ ...input([{ variantId: variants[0].id, quantity: 2 }]), couponCode: code.toLowerCase() });
+    expect(order.discountCents).toBe(Math.floor((2 * 5990) / 10));
+    expect(order.totalCents).toBe(2 * 5990 - order.discountCents + 1500);
+    expect(order.couponCode).toBe(code);
+    expect((await prisma.coupon.findUniqueOrThrow({ where: { id: c.id } })).usedCount).toBe(1);
+
+    // limite atingido: segundo pedido é recusado
+    await expect(createOrder({ ...input([{ variantId: variants[0].id, quantity: 1 }]), couponCode: code })).rejects.toMatchObject({ code: "COUPON" });
+
+    // pedido expira: uso volta
+    await prisma.order.update({ where: { id: order.id }, data: { expiresAt: new Date(Date.now() - 1000) } });
+    await releaseExpiredOrders();
+    expect((await prisma.coupon.findUniqueOrThrow({ where: { id: c.id } })).usedCount).toBe(0);
+    await prisma.coupon.update({ where: { id: c.id }, data: { active: false } });
+  });
+
+  it("cupom de primeira compra é recusado para quem já comprou", async () => {
+    const code = `IT1A${Date.now()}`.slice(0, 30);
+    await prisma.coupon.create({ data: { code, type: "FIXED", value: 1000, firstPurchaseOnly: true, active: true } });
+    // cliente@teste.local já tem pedido pago no primeiro teste
+    await expect(createOrder({ ...input([{ variantId: variants[0].id, quantity: 1 }]), couponCode: code })).rejects.toMatchObject({ code: "COUPON" });
+    await prisma.coupon.update({ where: { code }, data: { active: false } });
+  });
 });
