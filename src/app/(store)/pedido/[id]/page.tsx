@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getCustomer } from "@/lib/customer-auth";
+import { getAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { formatBRL } from "@/lib/utils";
 import { OrderEffects } from "@/components/checkout/OrderEffects";
@@ -19,6 +21,9 @@ export default async function OrderPage({ params, searchParams }: Props) {
   const { retorno } = await searchParams;
   const order = await prisma.order.findUnique({ where: { id }, include: { items: true } });
   if (!order) notFound();
+  // O link do pedido circula (e-mail, retorno do PagBank): rua e número só para a dona logada ou a admin
+  const [customer, admin] = await Promise.all([getCustomer(), getAdmin()]);
+  const showFullAddress = Boolean(admin || (customer && order.userId === customer.id));
 
   const pending = order.status === "PENDING_PAYMENT";
   const addr = order.address as { street: string; number: string; district: string; city: string; state: string; zip: string };
@@ -48,7 +53,9 @@ export default async function OrderPage({ params, searchParams }: Props) {
           <div className="flex justify-between"><dt>Frete</dt><dd>{formatBRL(order.shippingCents)}</dd></div>
           <div className="flex justify-between text-base font-semibold"><dt>Total</dt><dd>{formatBRL(order.totalCents)}</dd></div>
         </dl>
-        <p className="mt-4 text-xs text-bronze">Entrega: {addr.street}, {addr.number} — {addr.district}, {addr.city}/{addr.state}, CEP {addr.zip}</p>
+        <p className="mt-4 text-xs text-bronze">{showFullAddress
+          ? <>Entrega: {addr.street}, {addr.number} — {addr.district}, {addr.city}/{addr.state}, CEP {addr.zip}</>
+          : <>Entrega em {addr.city}/{addr.state}. Para ver o endereço completo, entre em <Link href="/conta" className="underline">Minha conta</Link>.</>}</p>
         {order.trackingCode && <p className="mt-2 text-sm">Código de rastreamento: <strong>{order.trackingCode}</strong></p>}
       </section>
       <Link href="/produtos" className="btn-outline mt-8">Continuar comprando</Link>
