@@ -201,3 +201,6 @@
 ## 0.25.1 — Revisão de segurança (checklist "o que um hacker testa")
 - Revisados os 14 testes: /admin, troca de ID, chaves no navegador, preço, quantidade negativa, Pix falso, cupom repetido, premium, admin no cadastro, adivinhar código, IA, script (XSS), senhas no GitHub, banco aberto. Tudo já protegido, exceto:
 - **Página do pedido** (`/pedido/[id]`): rua e número agora só para a dona logada ou a admin; quem tem só o link vê a cidade/UF
+
+## 0.25.2 — Google Search Console
+- Meta tag de verificação do Google (`verification.google` em `src/app/layout.tsx`)

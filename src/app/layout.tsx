@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   description: "Vista sua fé. Expresse sua essência. Camisetas e blusas cristãs masculinas e femininas.",
   // base das URLs absolutas (Open Graph, canonical) = endereço oficial da loja
   metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
+  verification: { google: "NOxlvnV-yqvFNt2jQ5znmPwcLtxVnMdURP0rE3fIv_0" },
   applicationName: "KADOSH",
   openGraph: { type: "website", locale: "pt_BR", siteName: "KADOSH — Moda Cristã", title: "KADOSH — Moda Cristã", description: "Vista sua fé. Expresse sua essência. Camisetas e blusas cristãs." },
   twitter: { card: "summary_large_image" },
