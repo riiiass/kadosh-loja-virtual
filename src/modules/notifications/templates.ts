@@ -9,32 +9,34 @@ export type Email = { subject: string; html: string };
 const C = { ink: "#080808", gold: "#C9A15A", bone: "#F5F1E8", bronze: "#8C7655", text: "#1A1712", muted: "#6B5D49" };
 const SERIF = "'Cormorant Garamond', Georgia, 'Times New Roman', serif";
 const SANS = "Jost, 'Helvetica Neue', Arial, sans-serif";
+/** Fundo fixo: o app do Gmail no modo escuro inverte "background", mas não "background-image". */
+const solid = (c: string) => `background-color:${c};background-image:linear-gradient(${c},${c})`;
 
 export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 function button(href: string, label: string) {
-  return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:28px 0 8px"><tr><td style="background:${C.gold};border-radius:2px">
+  return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:28px 0 8px"><tr><td style="${solid(C.gold)};border-radius:2px">
 <a href="${esc(href)}" style="display:inline-block;padding:14px 28px;font-family:${SANS};font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:${C.ink};text-decoration:none">${esc(label)}</a>
 </td></tr></table>`;
 }
 
 function layout(opts: { preheader: string; title: string; body: string; siteUrl: string }) {
   const site = esc(opts.siteUrl);
-  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(opts.title)}</title></head>
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only"><style>:root{color-scheme:light only}</style><title>${esc(opts.title)}</title></head>
 <body style="margin:0;padding:0;background:${C.bone}">
 <span style="display:none!important;opacity:0;height:0;width:0;overflow:hidden">${esc(opts.preheader)}</span>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.bone}"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFFFF">
-<tr><td align="center" style="background:${C.ink};padding:30px 24px 22px">
+<tr><td align="center" style="${solid(C.ink)};padding:30px 24px 22px">
 <a href="${site}" style="text-decoration:none"><img src="${site}/img/email-logo.png" width="170" height="77" alt="KADOSH" style="display:block;border:0;width:170px;height:auto;color:${C.gold};font-family:${SANS};font-size:24px;letter-spacing:8px"></a>
 <div style="font-family:${SANS};font-size:10px;letter-spacing:4px;text-transform:uppercase;color:${C.bronze};margin-top:12px">Moda cristã</div>
 </td></tr>
-<tr><td style="background:${C.gold};height:3px;line-height:3px;font-size:0">&nbsp;</td></tr>
+<tr><td style="${solid(C.gold)};height:3px;line-height:3px;font-size:0">&nbsp;</td></tr>
 <tr><td style="padding:36px 32px 32px;font-family:${SANS};font-size:15px;line-height:1.6;color:${C.text}">
 <h1 style="margin:0 0 16px;font-family:${SERIF};font-size:30px;font-weight:500;line-height:1.2;color:${C.ink}">${esc(opts.title)}</h1>
 ${opts.body}
 </td></tr>
-<tr><td align="center" style="background:${C.ink};padding:26px 32px;font-family:${SANS};font-size:12px;line-height:1.7;color:#BFB6A3">
+<tr><td align="center" style="${solid(C.ink)};padding:26px 32px;font-family:${SANS};font-size:12px;line-height:1.7;color:#BFB6A3">
 <div style="font-family:${SERIF};font-size:20px;color:${C.bone};margin-bottom:12px">Vista sua fé. <span style="color:${C.gold}">Expresse sua essência.</span></div>
 <a href="${site}/produtos" style="color:${C.gold};text-decoration:none">Loja</a> &nbsp;·&nbsp;
 <a href="${site}/conta" style="color:${C.gold};text-decoration:none">Minha conta</a> &nbsp;·&nbsp;
