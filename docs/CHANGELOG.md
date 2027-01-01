@@ -204,3 +204,7 @@
 
 ## 0.25.2 — Google Search Console
 - Meta tag de verificação do Google (`verification.google` em `src/app/layout.tsx`)
+
+## 0.25.3 — Tarefas automáticas e diagnóstico do frete
+- `CRON_SECRET` recadastrado no Netlify: a liberação de reservas (a cada 10 min) estava recebendo 401 e o backup diário automático também falharia
+- Cotação da SuperFrete registra no log a resposta quando não há opções (para diagnosticar "Nenhuma modalidade de entrega disponível")

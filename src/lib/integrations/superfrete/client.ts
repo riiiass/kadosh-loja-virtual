@@ -25,9 +25,15 @@ export async function calculateShipping(toZip: string, products: ShippingProduct
     cache: "no-store",
   });
 
-  if (res.status === 400) return []; // nenhum serviço disponível para o CEP ou caixa fora dos limites
+  if (res.status === 400) { // nenhum serviço disponível para o CEP ou caixa fora dos limites
+    console.warn("[superfrete] cotação 400", toZip, (await res.text()).slice(0, 500));
+    return [];
+  }
   if (!res.ok) throw new Error(`SuperFrete respondeu ${res.status}`);
-  return mapSuperFreteQuotes(await res.json());
+  const data = await res.json();
+  const options = mapSuperFreteQuotes(data);
+  if (options.length === 0) console.warn("[superfrete] cotação sem opções", toZip, JSON.stringify(data).slice(0, 800));
+  return options;
 }
 
 // ---------- Etiquetas (referência: superfrete.readme.io/reference) ----------
