@@ -178,3 +178,7 @@
 - **Backup diário** (`.github/workflows/backup.yml`): `pg_dump` 18 do Neon às 03:17, **criptografado (AES-256)** porque o repositório é público, guardado 30 dias. Passo a passo de ligar e restaurar em `docs/BACKUP.md`
 - Migration `cupons_etiqueta_avaliacoes` (só acrescenta: tabelas `Coupon` e `Review`, colunas de cupom e etiqueta em `Order`)
 - Testes: `coupons`, `superfrete-label`, `reviews-seo` (unitários) e cupom no fluxo de pedido (integração)
+
+## 0.23.0 — Celular e atalho para o painel
+- **Atalho para o painel**: com a administradora logada, aparece o botão "Painel" no topo da loja; link discreto "Área administrativa" no rodapé e no menu do celular (o painel continua protegido por senha)
+- **Celular**: campos com letra de 16px (o iPhone dava zoom ao tocar em e-mail/senha e a página ficava cortada); "Explore as coleções" vira deslize lateral no celular em vez da rolagem presa; vitrine e atacado com animação mais curta (home ~30% menor para rolar); menu lateral rola em celulares pequenos

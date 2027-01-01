@@ -46,7 +46,7 @@ function Animated() {
   useMotionValueEvent(p, "change", (v) => setIdx(v < 0.62 ? 0 : v < 0.74 ? 1 : v < 0.82 ? 2 : 3));
 
   return (
-    <section ref={ref} id="vitrine" className="relative h-[420vh] bg-ink text-bone" aria-label="Vitrine da peça">
+    <section ref={ref} id="vitrine" className="relative h-[260vh] bg-ink text-bone lg:h-[420vh]" aria-label="Vitrine da peça">
       <div className="sticky top-0 flex h-dvh items-center justify-center overflow-hidden">
         <motion.div style={{ opacity: glow }} className="absolute h-[70vmin] w-[70vmin] rounded-full bg-gold blur-[120px]" />
 
