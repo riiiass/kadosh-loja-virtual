@@ -190,3 +190,10 @@
 - Boas-vindas com título neutro ("Boas-vindas à KADOSH")
 
 - E-mails no modo escuro (Gmail no celular): logo com fundo transparente e fundos preto/dourado travados com gradiente, para o Gmail não inverter as cores
+
+## 0.25.0 — Backup diário no próprio site
+- **Backup diário automático sem configuração**: função agendada do Netlify (`daily-backup`, 03:17) exporta todas as tabelas (JSON compactado) para o Netlify Blobs privado, guardando 30 dias
+- **Painel → Backups**: lista, download (só admin) e botão "Fazer backup agora"
+- `scripts/restaurar-backup.ts`: restaura num banco vazio (branch nova do Neon); recusa banco com dados. Testado: backup + restauração com contagens idênticas
+- Teste garante que toda tabela nova entre no backup
+- Workflow do GitHub vira cópia extra opcional (só manual), pois exige segredos
