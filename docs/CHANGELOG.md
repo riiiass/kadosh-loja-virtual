@@ -197,3 +197,7 @@
 - `scripts/restaurar-backup.ts`: restaura num banco vazio (branch nova do Neon); recusa banco com dados. Testado: backup + restauração com contagens idênticas
 - Teste garante que toda tabela nova entre no backup
 - Workflow do GitHub vira cópia extra opcional (só manual), pois exige segredos
+
+## 0.25.1 — Revisão de segurança (checklist "o que um hacker testa")
+- Revisados os 14 testes: /admin, troca de ID, chaves no navegador, preço, quantidade negativa, Pix falso, cupom repetido, premium, admin no cadastro, adivinhar código, IA, script (XSS), senhas no GitHub, banco aberto. Tudo já protegido, exceto:
+- **Página do pedido** (`/pedido/[id]`): rua e número agora só para a dona logada ou a admin; quem tem só o link vê a cidade/UF
