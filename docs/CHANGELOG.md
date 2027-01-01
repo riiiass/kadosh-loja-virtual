@@ -188,3 +188,5 @@
 ## 0.24.0 — E-mails com a logo
 - Cabeçalho dos e-mails com a **logo em imagem** (peixe dourado + KADOSH, `public/img/email-logo.png`; se o leitor bloquear imagens, aparece "KADOSH" escrito em dourado), faixa dourada e rodapé preto com "Vista sua fé. Expresse sua essência." e links Loja · Minha conta · Fale conosco
 - Boas-vindas com título neutro ("Boas-vindas à KADOSH")
+
+- E-mails no modo escuro (Gmail no celular): logo com fundo transparente e fundos preto/dourado travados com gradiente, para o Gmail não inverter as cores
