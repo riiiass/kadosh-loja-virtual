@@ -1,35 +1,28 @@
-# Backup diário do banco
+# Backup do banco
 
-O Neon gratuito guarda o histórico por pouco tempo. Por isso o GitHub faz, **todo dia às 03:17**, uma cópia completa do banco (pedidos, clientes, produtos, fotos, equipe), **criptografada**, e guarda por **30 dias** (`.github/workflows/backup.yml`).
+## Backup diário automático (já ligado)
 
-> O repositório é **público**. O arquivo só sai do GitHub Actions depois de cifrado com AES-256 e a sua senha. Sem a senha, ninguém abre. **Não perca a senha:** sem ela o backup também não serve para você.
+Todo dia às **03:17** (Fortaleza), o próprio site faz uma **cópia completa do banco** (pedidos, clientes, produtos, cupons, avaliações, equipe, configurações) e guarda no **armazenamento privado do Netlify** (Netlify Blobs, o mesmo onde ficam as fotos). Ficam guardados os últimos **30 dias**.
 
-## Ligar (uma vez) — Bre
-
-1. Crie uma senha **longa** só para os backups (ex.: 5 palavras aleatórias + números). Guarde num lugar seguro **fora** do GitHub (gerenciador de senhas ou papel guardado).
-2. No Neon: projeto **kadosh** → **Connect** → desmarque **Connection pooling** → copie a conexão (a que **não** tem `-pooler` no endereço). É a mesma do `DIRECT_URL`.
-3. No GitHub: repositório → **Settings → Secrets and variables → Actions → New repository secret**:
-   - `BACKUP_DATABASE_URL` = a conexão do passo 2
-   - `BACKUP_PASSPHRASE` = a senha do passo 1
-4. Teste agora: **Actions → Backup do banco → Run workflow**. Em ~2 minutos deve ficar verde, com um arquivo `kadosh-backup-AAAA-MM-DD` em **Artifacts**.
-
-Se você trocar a senha do banco no Neon, atualize `BACKUP_DATABASE_URL` também.
-
-O GitHub pausa tarefas agendadas de repositórios sem nenhuma atividade por 60 dias. Se aparecer o aviso, entre em **Actions → Backup do banco → Enable workflow**.
+- Ver e baixar: **Painel → Backups** (`/admin/backups`). Lá também tem o botão **Fazer backup agora** (use antes de mudanças grandes).
+- Como funciona: `netlify/functions/daily-backup.mts` (agendada) chama `/api/cron/backup` (protegida por `CRON_SECRET`), que usa `src/modules/backup/service.ts`.
+- Não é público: só o site e a administradora logada acessam. O arquivo baixado tem dados de clientes (LGPD): não compartilhe e apague do computador quando não precisar mais.
+- Fotos e atestados que já estão no Netlify Blobs não são copiados de novo (continuam guardados lá); os registros deles entram no backup.
 
 ## Restaurar (só se precisar)
 
-Sempre restaure **primeiro numa branch nova do Neon**, confira, e só então decida trocar.
+Sempre numa **branch nova do Neon**, nunca direto na produção. Peça ajuda ao Claude.
 
-1. Em **Actions → Backup do banco**, abra a execução do dia desejado e baixe o artefato (vem um `.zip` com `kadosh-AAAA-MM-DD.dump.gpg`).
-2. Decifre (precisa do GnuPG; no Windows: Gpg4win):
+1. Painel → Backups → **Baixar** o dia desejado (`kadosh-backup-AAAA-MM-DD.json.gz`).
+2. No Neon, crie uma **branch** nova (ex.: `restauracao`) e copie a conexão direta dela.
+3. No PowerShell, na pasta do projeto:
    ```
-   gpg --decrypt --output kadosh.dump kadosh-AAAA-MM-DD.dump.gpg
+   $env:DATABASE_URL="CONEXÃO_DA_BRANCH"; npx prisma migrate deploy
+   $env:DATABASE_URL="CONEXÃO_DA_BRANCH"; npx tsx scripts/restaurar-backup.ts caminho\kadosh-backup-AAAA-MM-DD.json.gz
    ```
-3. No Neon, crie uma **branch** nova (ex.: `restauracao`) e copie a conexão direta dela.
-4. Restaure nela (precisa do `pg_restore` versão 18):
-   ```
-   pg_restore --no-owner --no-privileges --clean --if-exists --dbname "CONEXÃO_DA_BRANCH" kadosh.dump
-   ```
-5. Confira os dados. Para usar de vez, me chame: trocar o banco de produção é uma decisão sua, feita com calma.
-6. Apague o `kadosh.dump` decifrado do computador quando terminar (tem dados de clientes — LGPD).
+   O script recusa rodar se o banco de destino já tiver dados.
+4. Confira os dados. Trocar o banco de produção é uma decisão sua, feita com calma.
+
+## Cópia extra no GitHub (opcional)
+
+`.github/workflows/backup.yml` faz um `pg_dump` criptografado (AES-256) guardado 30 dias no GitHub. Só roda manualmente (**Actions → Backup do banco → Run workflow**) e exige os segredos `BACKUP_DATABASE_URL` (conexão direta do Neon, sem `-pooler`) e `BACKUP_PASSPHRASE` (senha longa, guardada fora do GitHub). Para restaurar: `gpg --decrypt` e `pg_restore` numa branch nova do Neon.
