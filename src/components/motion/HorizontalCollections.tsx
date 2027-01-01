@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useIsDesktop } from "./useIsDesktop";
 import { ArrowUpRight } from "lucide-react";
 import { FISH_BODY, FISH_TAIL, FISH_VIEWBOX } from "@/components/ui/FishMark";
 import type { StoreBanner } from "@/modules/banners/queries";
@@ -76,12 +77,14 @@ function Animated({ cards }: { cards: CardData[] }) {
 
 export function HorizontalCollections({ banners }: { banners?: StoreBanner[] }) {
   const reduce = useReducedMotion();
+  const desktop = useIsDesktop();
   const cards = toCards(banners);
-  if (!reduce) return <Animated cards={cards} />;
+  if (!reduce && desktop) return <Animated cards={cards} />;
   return (
     <section id="colecoes" className="bg-ink py-16">
       <h2 className="mb-8 px-4 font-serif text-4xl text-bone">Explore <span className="text-gold">as coleções</span></h2>
-      <div className="flex gap-6 overflow-x-auto px-4 pb-4">{cards.map((c) => <Card key={c.n} c={c} />)}</div>
+      <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-4 [scrollbar-width:none]">{cards.map((c) => <div key={c.n} className="snap-start"><Card c={c} /></div>)}</div>
+      <p className="mt-2 px-4 text-[11px] uppercase tracking-widest text-bronze lg:hidden">Deslize para o lado →</p>
     </section>
   );
 }

@@ -46,7 +46,7 @@ function Animated() {
   const [count, setCount] = useState(1);
   useMotionValueEvent(p, "change", (v) => setCount(Math.min(MIN, Math.max(1, Math.ceil(((v - 0.05) / 0.72) * MIN)))));
   return (
-    <section ref={ref} className="relative h-[300vh] bg-ink text-bone" aria-label="Como funciona o atacado">
+    <section ref={ref} className="relative h-[190vh] bg-ink text-bone lg:h-[300vh]" aria-label="Como funciona o atacado">
       <div className="sticky top-0 flex h-dvh items-center"><Body count={count} /></div>
     </section>
   );

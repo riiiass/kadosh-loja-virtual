@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Search, User, ShoppingBag, Menu, X, ArrowRight } from "lucide-react";
+import { Search, User, ShoppingBag, Menu, X, ArrowRight, LayoutDashboard } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { CartBadge } from "@/components/cart/CartBadge";
 import { useCart } from "@/components/cart/CartProvider";
@@ -28,7 +28,8 @@ const nav: { href: string; label: string; mega?: MegaKey }[] = [
   { href: "/contato", label: "Contato" },
 ];
 
-export function Header() {
+/** isAdmin: administradora logada no painel neste navegador → mostra o atalho "Painel". */
+export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
   const { openDrawer } = useCart();
   const [menu, setMenu] = useState(false);
   const [search, setSearch] = useState(false);
@@ -75,6 +76,11 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-5">
+            {isAdmin && (
+              <Link href="/admin" title="Voltar ao painel" className="flex items-center gap-1.5 border border-gold/60 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-widest text-gold transition hover:bg-gold hover:text-ink">
+                <LayoutDashboard size={14} /> Painel
+              </Link>
+            )}
             <button onClick={() => setSearch(true)} aria-label="Pesquisar" className="transition hover:text-gold"><Search size={20} /></button>
             <Link href="/conta" aria-label="Minha conta" title="Minha conta" className="hidden transition hover:text-gold sm:block"><User size={20} /></Link>
             <button onClick={openDrawer} aria-label="Abrir carrinho" className="relative transition hover:text-gold"><ShoppingBag size={20} /><CartBadge /></button>
@@ -112,19 +118,20 @@ export function Header() {
           <>
             <motion.div key="bg" className="fixed inset-0 z-[60] bg-black/60 lg:hidden" onClick={() => setMenu(false)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
             <motion.aside key="drawer" role="dialog" aria-modal="true" aria-label="Menu"
-              className="fixed right-0 top-0 z-[65] flex h-dvh w-[82%] max-w-sm flex-col bg-ink p-6 text-bone lg:hidden"
+              className="fixed right-0 top-0 z-[65] flex h-dvh w-[82%] max-w-sm flex-col overflow-y-auto overscroll-contain bg-ink p-6 text-bone lg:hidden"
               initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ type: "tween", duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
-              <button onClick={() => setMenu(false)} aria-label="Fechar menu" className="mb-8 self-end"><X size={26} /></button>
+              <button onClick={() => setMenu(false)} aria-label="Fechar menu" className="mb-4 self-end p-1 [@media(min-height:700px)]:mb-8"><X size={26} /></button>
               <ul className="space-y-1">
                 {nav.map((n, i) => (
                   <motion.li key={n.href} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.12 + i * 0.06 }}>
-                    <Link href={n.href} onClick={() => setMenu(false)} className="block border-b border-bone/10 py-4 font-serif text-2xl transition hover:pl-2 hover:text-gold">{n.label}</Link>
+                    <Link href={n.href} onClick={() => setMenu(false)} className="block border-b border-bone/10 py-3 font-serif text-2xl transition hover:pl-2 hover:text-gold [@media(min-height:700px)]:py-4">{n.label}</Link>
                   </motion.li>
                 ))}
               </ul>
-              <div className="mt-auto space-y-3 text-sm text-bone/80">
+              <div className="mt-auto space-y-3 pt-6 text-sm text-bone/80">
                 <Link href="/conta" onClick={() => setMenu(false)} className="flex items-center gap-2"><User size={18} /> Minha conta</Link>
                 <Link href="/pedidos" onClick={() => setMenu(false)} className="block pl-[26px]">Acompanhar pedido</Link>
+                <Link href="/admin" onClick={() => setMenu(false)} className="flex items-center gap-2 pt-3 text-xs text-bone/60"><LayoutDashboard size={16} /> Área administrativa</Link>
               </div>
             </motion.aside>
           </>

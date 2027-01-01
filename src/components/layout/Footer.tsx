@@ -30,6 +30,7 @@ export async function Footer() {
             {wa && <li><a href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer" className="hover:text-gold">Dúvidas pelo WhatsApp</a></li>}
           </ul>
           <p>© {new Date().getFullYear()} KADOSH. Todos os direitos reservados.</p>
+          <p className="mt-3"><Link href="/admin" className="text-bone/50 hover:text-gold">Área administrativa</Link></p>
         </div>
       </div>
       {(s.legalName || s.legalDocument || s.legalAddress || s.contactEmail) && (
