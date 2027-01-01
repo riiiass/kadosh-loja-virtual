@@ -184,3 +184,7 @@
 - **Celular**: campos com letra de 16px (o iPhone dava zoom ao tocar em e-mail/senha e a página ficava cortada); "Explore as coleções" vira deslize lateral no celular em vez da rolagem presa; vitrine e atacado com animação mais curta (home ~30% menor para rolar); menu lateral rola em celulares pequenos
 
 - E-mail transacional ligado: chave do Resend e remetente contato@kadoshinchrist.com.br configurados no Netlify (domínio verificado no Resend)
+
+## 0.24.0 — E-mails com a logo
+- Cabeçalho dos e-mails com a **logo em imagem** (peixe dourado + KADOSH, `public/img/email-logo.png`; se o leitor bloquear imagens, aparece "KADOSH" escrito em dourado), faixa dourada e rodapé preto com "Vista sua fé. Expresse sua essência." e links Loja · Minha conta · Fale conosco
+- Boas-vindas com título neutro ("Boas-vindas à KADOSH")

@@ -25,17 +25,21 @@ function layout(opts: { preheader: string; title: string; body: string; siteUrl:
 <span style="display:none!important;opacity:0;height:0;width:0;overflow:hidden">${esc(opts.preheader)}</span>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.bone}"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFFFF">
-<tr><td align="center" style="background:${C.ink};padding:28px 24px">
-<a href="${site}" style="text-decoration:none"><span style="font-family:${SANS};font-size:22px;letter-spacing:9px;color:${C.gold};padding-left:9px">KADOSH</span></a>
-<div style="font-family:${SANS};font-size:10px;letter-spacing:4px;text-transform:uppercase;color:${C.bronze};margin-top:6px">Moda cristã</div>
+<tr><td align="center" style="background:${C.ink};padding:30px 24px 22px">
+<a href="${site}" style="text-decoration:none"><img src="${site}/img/email-logo.png" width="170" height="77" alt="KADOSH" style="display:block;border:0;width:170px;height:auto;color:${C.gold};font-family:${SANS};font-size:24px;letter-spacing:8px"></a>
+<div style="font-family:${SANS};font-size:10px;letter-spacing:4px;text-transform:uppercase;color:${C.bronze};margin-top:12px">Moda cristã</div>
 </td></tr>
+<tr><td style="background:${C.gold};height:3px;line-height:3px;font-size:0">&nbsp;</td></tr>
 <tr><td style="padding:36px 32px 32px;font-family:${SANS};font-size:15px;line-height:1.6;color:${C.text}">
 <h1 style="margin:0 0 16px;font-family:${SERIF};font-size:30px;font-weight:500;line-height:1.2;color:${C.ink}">${esc(opts.title)}</h1>
 ${opts.body}
 </td></tr>
-<tr><td style="border-top:1px solid #EDE6D6;padding:20px 32px;font-family:${SANS};font-size:12px;line-height:1.6;color:${C.muted}" align="center">
-KADOSH — Moda Cristã · <a href="${site}" style="color:${C.bronze}">${site.replace(/^https?:\/\//, "")}</a><br>
-Este é um e-mail automático sobre o seu pedido. Dúvidas? Use a página de contato da loja.
+<tr><td align="center" style="background:${C.ink};padding:26px 32px;font-family:${SANS};font-size:12px;line-height:1.7;color:#BFB6A3">
+<div style="font-family:${SERIF};font-size:20px;color:${C.bone};margin-bottom:12px">Vista sua fé. <span style="color:${C.gold}">Expresse sua essência.</span></div>
+<a href="${site}/produtos" style="color:${C.gold};text-decoration:none">Loja</a> &nbsp;·&nbsp;
+<a href="${site}/conta" style="color:${C.gold};text-decoration:none">Minha conta</a> &nbsp;·&nbsp;
+<a href="${site}/contato" style="color:${C.gold};text-decoration:none">Fale conosco</a>
+<div style="margin-top:14px;font-size:11px;color:${C.bronze}">KADOSH — Moda Cristã · ${site.replace(/^https?:\/\//, "")}<br>Este é um e-mail automático. Para falar com a gente, use a página de contato.</div>
 </td></tr>
 </table></td></tr></table></body></html>`;
 }
@@ -154,7 +158,7 @@ export function welcomeEmail(u: { name: string }, siteUrl: string): Email {
   return {
     subject: "Sua conta KADOSH está pronta",
     html: layout({
-      siteUrl, preheader: "Acompanhe pedidos e salve seus endereços.", title: "Bem-vinda à KADOSH",
+      siteUrl, preheader: "Acompanhe pedidos e salve seus endereços.", title: "Boas-vindas à KADOSH",
       body: `<p style="margin:0 0 12px">Olá, ${firstName(u.name)}!</p>
 <p style="margin:0">Sua conta foi criada. Nela você acompanha seus pedidos e guarda seus endereços para comprar mais rápido.</p>
 ${button(`${siteUrl}/conta`, "Ir para Minha conta")}`,
